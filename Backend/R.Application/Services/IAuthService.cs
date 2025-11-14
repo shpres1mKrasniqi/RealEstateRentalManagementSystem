@@ -1,0 +1,17 @@
+﻿using R.Application.DTOs;
+using R.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace R.Application.Services
+{
+    public interface IAuthService
+    {
+        Task<UserResponseDto> RegisterAsync(UserDto dto);
+        Task<(string accessToken, RefreshToken refreshToken, User user)> LoginAsync(LoginDto dto);
+        Task<(string accessToken, RefreshToken refreshToken, User user)> RefreshTokenAsync(string token);
+
+
+    }
+}
