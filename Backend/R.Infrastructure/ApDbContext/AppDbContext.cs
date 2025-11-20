@@ -1,10 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using R.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Reflection.Emit;
-using System.Text;
+
 
 namespace R.Infrastructure.ADbContext
 {
@@ -19,6 +15,8 @@ namespace R.Infrastructure.ADbContext
 
         public DbSet<Role> Roles { get; set; }
 
+        public DbSet<Owner> Owners { get; set; }
+        public DbSet<Client> Clients { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -37,11 +35,27 @@ namespace R.Infrastructure.ADbContext
                 .HasForeignKey(r => r.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+
+
             modelBuilder.Entity<User>()
                 .HasOne(u => u.Role)
                 .WithMany(r => r.Users)
                 .HasForeignKey(r => r.RoleId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Owner>()
+                .HasOne(o => o.User)
+                .WithOne(u => u.Owner)
+                .HasForeignKey<Owner>(o => o.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+
+            modelBuilder.Entity<Client>()
+                .HasOne(c => c.User)
+                .WithOne(u => u.Client)
+                .HasForeignKey<Client>(c => c.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
         }
     }
 }

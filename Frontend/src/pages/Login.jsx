@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
@@ -17,7 +18,7 @@ export default function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
     if (!email || !password) {
-      toast.error("Please fill in all fields!");
+      toast.error("Ju lutem plotësoni të gjitha fushat!");
       return;
     }
     setLoading(true);
@@ -30,7 +31,7 @@ export default function Login() {
 
       if (!response.ok) {
         const err = await response.text();
-        toast.error(`Error: ${err}`);
+        toast.error(`Gabim: ${err}`);
         return;
       }
 
@@ -47,11 +48,11 @@ export default function Login() {
           navigate("/Dashboard");
           break;
         default:
-          toast.error("Unknown role");
+          toast.error("Rol i panjohur");
       }
     } catch (error) {
-      console.error("Login error:", error);
-      toast.error("An error occurred during login.");
+      console.error("Gabim në login:", error);
+      toast.error("Ndodhi një gabim gjatë hyrjes.");
     } finally {
       setLoading(false);
     }
@@ -60,22 +61,26 @@ export default function Login() {
   return (
     <>
       <ToastContainer position="top-center" limit={1} theme="colored" />
-      <div className="min-h-screen flex justify-center items-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+      <div className="min-h-screen flex justify-center items-center bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-2xl shadow-xl border border-gray-200">
           <div className="text-center">
+            <div className="mx-auto h-12 w-12 bg-blue-600 rounded-full flex items-center justify-center mb-4">
+              <svg className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </div>
             <h2 className="mt-2 text-3xl font-bold text-gray-900">
-              Sign in to your account
+              Hyr në llogarinë tënde
             </h2>
             <p className="mt-2 text-sm text-gray-600">
-              Welcome back! Please enter your details.
+              Mirë se vini prapë! Ju lutem shkruani detajet tuaja.
             </p>
           </div>
           
           <form className="mt-8 space-y-6" onSubmit={handleLogin}>
-            {/* Email */}
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                Email address
+                Email
               </label>
               <input
                 id="email"
@@ -84,16 +89,15 @@ export default function Login() {
                 autoComplete="email"
                 required
                 className="relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:z-10 transition-colors duration-200"
-                placeholder="Enter your email"
+                placeholder="Shkruani email-in tuaj"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
 
-            {/* Password */}
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-                Password
+                Fjalëkalimi
               </label>
               <div className="relative">
                 <input
@@ -103,7 +107,7 @@ export default function Login() {
                   autoComplete="current-password"
                   required
                   className="relative block w-full px-3 py-3 pr-10 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:z-10 transition-colors duration-200"
-                  placeholder="Enter your password"
+                  placeholder="Shkruani fjalëkalimin tuaj"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
@@ -121,7 +125,6 @@ export default function Login() {
               </div>
             </div>
 
-            {/* Remember me and Forgot password */}
             <div className="flex items-center justify-between">
               <div className="flex items-center">
                 <input
@@ -131,18 +134,17 @@ export default function Login() {
                   className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                 />
                 <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-900">
-                  Remember me
+                  Mbaj mend mua
                 </label>
               </div>
 
               <div className="text-sm">
                 <a href="#" className="font-medium text-blue-600 hover:text-blue-500 transition-colors duration-200">
-                  Forgot your password?
+                  Harruat fjalëkalimin?
                 </a>
               </div>
             </div>
 
-            {/* Submit Button */}
             <div>
               <button
                 type="submit"
@@ -155,21 +157,30 @@ export default function Login() {
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    Processing...
+                    Duke u procesuar...
                   </div>
                 ) : (
-                  "Sign in"
+                  "Hyr"
                 )}
               </button>
             </div>
 
-            {/* Sign up link */}
             <div className="text-center">
               <p className="text-sm text-gray-600">
-                Don't have an account?{" "}
-                <a href="#" className="font-medium text-blue-600 hover:text-blue-500 transition-colors duration-200">
-                  Sign up
-                </a>
+                Nuk keni llogari?{" "}
+                <span
+                  onClick={() => navigate("/register-owner")}
+                  className="font-medium text-blue-600 hover:text-blue-500 cursor-pointer"
+                >
+                  Regjistrohu si Pronar
+                </span>
+                {" ose "}
+                <span
+                  onClick={() => navigate("/register-client")}
+                  className="font-medium text-blue-600 hover:text-blue-500 cursor-pointer"
+                >
+                  Regjistrohu si Klient
+                </span>
               </p>
             </div>
           </form>

@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 
-// Komponentët e vegjël
+
 const Sidebar = ({ isOpen, toggleSidebar }) => {
   return (
     <>
-      {/* Overlay për mobile */}
+
       {isOpen && (
         <div 
           className="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden"
@@ -12,7 +12,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
         />
       )}
       
-      {/* Sidebar */}
+
       <div className={`
         fixed lg:static inset-y-0 left-0 z-30
         w-64 bg-gradient-to-b from-blue-800 to-purple-900
@@ -20,7 +20,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
         ${isOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0
         flex flex-col
       `}>
-        {/* Logo */}
+     
         <div className="flex items-center justify-between p-6 border-b border-blue-700">
           <div className="flex items-center space-x-3">
             <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
@@ -30,7 +30,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
           </div>
         </div>
 
-        {/* Menu Items */}
+
         <nav className="flex-1 px-4 py-6 space-y-2">
           <NavItem icon="📊" text="Dashboard" active={true} />
           <NavItem icon="👥" text="Users" />
@@ -40,7 +40,6 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
           <NavItem icon="⚙️" text="Settings" />
         </nav>
 
-        {/* User Profile */}
         <div className="p-4 border-t border-blue-700">
           <div className="flex items-center space-x-3">
             <img 
@@ -81,7 +80,7 @@ const Header = ({ toggleSidebar }) => {
   return (
     <header className="bg-white shadow-sm border-b border-gray-200">
       <div className="flex items-center justify-between px-6 py-4">
-        {/* Left side */}
+      
         <div className="flex items-center space-x-4">
           <button 
             onClick={toggleSidebar}
@@ -103,7 +102,7 @@ const Header = ({ toggleSidebar }) => {
           </div>
         </div>
 
-        {/* Right side */}
+   
         <div className="flex items-center space-x-4">
           <button className="relative p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -156,23 +155,23 @@ const Dashboard = () => {
 
   return (
     <div className="flex h-screen bg-gray-50">
-      {/* Sidebar */}
+ 
       <Sidebar isOpen={sidebarOpen} toggleSidebar={toggleSidebar} />
       
-      {/* Main content */}
+     
       <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Header */}
+     
         <Header toggleSidebar={toggleSidebar} />
         
-        {/* Main content area */}
+     
         <main className="flex-1 overflow-y-auto p-6">
-          {/* Welcome Section */}
+      
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-gray-900">Mirë se vini, John! 👋</h1>
             <p className="text-gray-600 mt-1">Këtu është përmbledhja e performancës suaj për sot</p>
           </div>
 
-          {/* Stats Grid */}
+          
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             <StatCard
               title="Total Users"
@@ -204,9 +203,9 @@ const Dashboard = () => {
             />
           </div>
 
-          {/* Charts and Tables Section */}
+         
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Recent Activity */}
+           
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
               <h2 className="text-lg font-semibold text-gray-900 mb-4">Aktiviteti i Fundit</h2>
               <div className="space-y-4">
@@ -233,7 +232,7 @@ const Dashboard = () => {
               </div>
             </div>
 
-            {/* Quick Stats */}
+ 
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
               <h2 className="text-lg font-semibold text-gray-900 mb-4">Statistikat e Shpejta</h2>
               <div className="space-y-4">

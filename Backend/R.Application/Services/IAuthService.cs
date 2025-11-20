@@ -8,10 +8,14 @@ namespace R.Application.Services
 {
     public interface IAuthService
     {
+    
+        Task<UserResponseDto> RegisterOwnerAsync(RegisterOwnerDto dto);
+        Task<UserResponseDto> RegisterClientAsync(RegisterClientDto dto);
+
+    
         Task<UserResponseDto> RegisterAsync(UserDto dto);
+
         Task<(string accessToken, RefreshToken refreshToken, User user)> LoginAsync(LoginDto dto);
         Task<(string accessToken, RefreshToken refreshToken, User user)> RefreshTokenAsync(string token);
-
-
     }
 }

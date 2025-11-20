@@ -13,3 +13,4 @@ namespace R.Domain.Infra.Interfaces
         Task UpdateAsync(RefreshToken token);
     }
 }
+ 

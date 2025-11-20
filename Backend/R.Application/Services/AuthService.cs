@@ -1,47 +1,93 @@
-﻿using R.Application.DTOs;
+﻿using Microsoft.EntityFrameworkCore;
+using R.Application.DTOs;
 using R.Domain.Entities;
 using R.Domain.Infra.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using R.Infrastructure.ADbContext;
 
 namespace R.Application.Services
 {
     public class AuthService : IAuthService
     {
-
         private readonly IUserRepository _userRepo;
         private readonly IRoleRepositry _roleRepo;
         private readonly IRefreshTokenRepositry _refreshRepo;
         private readonly ITokenService _tokenService;
+        private readonly IOwnerRepository _ownerRepository;
+        private readonly IClientRepository _clientRepository;
+        private readonly AppDbContext _context;
 
-        public AuthService(IUserRepository userRepo, IRoleRepositry roleRepo, IRefreshTokenRepositry refreshRepo, ITokenService tokenService)
+        public AuthService(
+            IUserRepository userRepo,
+            IRoleRepositry roleRepo,
+            IRefreshTokenRepositry refreshRepo,
+            ITokenService tokenService,
+            IOwnerRepository ownerRepository,
+            IClientRepository clientRepository,
+            AppDbContext context)
         {
             _userRepo = userRepo;
             _roleRepo = roleRepo;
             _refreshRepo = refreshRepo;
             _tokenService = tokenService;
+            _ownerRepository = ownerRepository;
+            _clientRepository = clientRepository;
+            _context = context;
         }
 
-        public async Task<UserResponseDto> RegisterAsync(UserDto dto)
+ 
+        public async Task<UserResponseDto> RegisterOwnerAsync(RegisterOwnerDto dto)
         {
-            if (!await _roleRepo.ExistsAsync(dto.RoleId))
+            return await RegisterUserAsync(dto.Name, dto.Email, dto.Password, 2, dto.Company, null);
+        }
+
+
+        public async Task<UserResponseDto> RegisterClientAsync(RegisterClientDto dto)
+        {
+            return await RegisterUserAsync(dto.Name, dto.Email, dto.Password, 3, null, dto.Profession);
+        }
+
+        private async Task<UserResponseDto> RegisterUserAsync(string name, string email, string password, int roleId, string company, string profession)
+        {
+            if (!await _roleRepo.ExistsAsync(roleId))
                 throw new Exception("Invalid Role!");
 
-            if (await _userRepo.EmailExistsAsync(dto.Email))
-                throw new Exception("Email already Exists!");
+            if (await _userRepo.EmailExistsAsync(email))
+                throw new Exception("Email already exists!");
 
-            var hashedPassword = BCrypt.Net.BCrypt.HashPassword(dto.Password);
+            var hashedPassword = BCrypt.Net.BCrypt.HashPassword(password);
 
             var user = new User
             {
-                Name = dto.Name,
-                Email = dto.Email,
+                Name = name,
+                Email = email,
                 Password = hashedPassword,
-                RoleId = dto.RoleId
+                RoleId = roleId
             };
 
             await _userRepo.AddAsync(user);
+
+            await _context.SaveChangesAsync();
+
+            if (roleId == 2)
+            {
+                var owner = new Owner
+                {
+                    UserId = user.Id,
+                    Company = company
+                };
+                await _ownerRepository.AddAsync(owner);
+            }
+            else if (roleId == 3)
+            {
+                var client = new Client
+                {
+                    UserId = user.Id,
+                    Profession = profession
+                };
+                await _clientRepository.AddAsync(client);
+            }
+
+            await _context.SaveChangesAsync();
 
             return new UserResponseDto
             {
@@ -52,6 +98,13 @@ namespace R.Application.Services
             };
         }
 
+
+        public async Task<UserResponseDto> RegisterAsync(UserDto dto)
+        {
+            return await RegisterUserAsync(dto.Name, dto.Email, dto.Password, dto.RoleId, dto.Company, dto.Profession);
+        }
+
+ 
         public async Task<(string accessToken, RefreshToken refreshToken, User user)> LoginAsync(LoginDto dto)
         {
             var user = await _userRepo.GetByEmailAsync(dto.Email);
@@ -68,7 +121,6 @@ namespace R.Application.Services
             await _refreshRepo.AddAsync(refreshToken);
 
             return (accessToken, refreshToken, user);
-
         }
 
         public async Task<(string accessToken, RefreshToken refreshToken, User user)> RefreshTokenAsync(string token)
@@ -92,4 +144,3 @@ namespace R.Application.Services
         }
     }
 }
-

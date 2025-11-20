@@ -12,29 +12,74 @@ namespace R.API.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IAuthService _authService;
+
         public AuthController(IAuthService authService)
         {
             _authService = authService;
         }
 
+        [HttpPost("register/owner")]
+        public async Task<IActionResult> RegisterOwner(RegisterOwnerDto dto)
+        {
+            try
+            {
+                var user = await _authService.RegisterOwnerAsync(dto);
+                await HttpContext.RequestServices.GetRequiredService<AppDbContext>().SaveChangesAsync();
 
+                return Ok(new
+                {
+                    message = "Owner registered successfully",
+                    User = user
+                });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
+        }
+
+        [HttpPost("register/client")]
+        public async Task<IActionResult> RegisterClient(RegisterClientDto dto)
+        {
+            try
+            {
+                var user = await _authService.RegisterClientAsync(dto);
+                await HttpContext.RequestServices.GetRequiredService<AppDbContext>().SaveChangesAsync();
+
+                return Ok(new
+                {
+                    message = "Client registered successfully",
+                    User = user
+                });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
+        }
+
+    
         [HttpPost("register")]
-
         public async Task<IActionResult> Register(UserDto dto)
         {
             try
             {
                 var user = await _authService.RegisterAsync(dto);
-
                 await HttpContext.RequestServices.GetRequiredService<AppDbContext>().SaveChangesAsync();
-                return Ok(user);
+
+                return Ok(new
+                {
+                    message = "User registered successfully",
+                    User = user
+                });
             }
             catch (Exception ex)
             {
-                return BadRequest(ex);
+                return BadRequest(new { error = ex.Message });
             }
         }
 
+   
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginDto dto)
         {
@@ -44,11 +89,17 @@ namespace R.API.Controllers
                 await HttpContext.RequestServices.GetRequiredService<AppDbContext>().SaveChangesAsync();
 
                 SetCookies(accessToken, refreshToken, user);
-                return Ok(new { role = user.Role?.Name, userId = user.Id, name = user.Name });
+                return Ok(new
+                {
+                    role = user.Role?.Name,
+                    userId = user.Id,
+                    name = user.Name,
+                    message = "Login successful"
+                });
             }
             catch (Exception ex)
             {
-                return Unauthorized(ex.Message);
+                return Unauthorized(new { error = ex.Message });
             }
         }
 
@@ -56,18 +107,25 @@ namespace R.API.Controllers
         public async Task<IActionResult> Refresh()
         {
             var token = Request.Cookies["refreshToken"];
-            if (token == null) return Unauthorized("No refreshToken");
+            if (string.IsNullOrEmpty(token))
+                return Unauthorized(new { error = "No refresh token provided" });
 
             try
             {
                 var (accessToken, refreshToken, user) = await _authService.RefreshTokenAsync(token);
                 await HttpContext.RequestServices.GetRequiredService<AppDbContext>().SaveChangesAsync();
+
                 SetCookies(accessToken, refreshToken, user);
-                return Ok(new { role = user.Role?.Name, userId = user.Id, name = user.Name });
+                return Ok(new
+                {
+                    role = user.Role?.Name,
+                    userId = user.Id,
+                    name = user.Name
+                });
             }
             catch (Exception ex)
             {
-                return Unauthorized(ex.Message);
+                return Unauthorized(new { error = ex.Message });
             }
         }
 
@@ -82,6 +140,7 @@ namespace R.API.Controllers
             };
 
             Response.Cookies.Append("accessToken", accessToken, cookieOptions);
+
             Response.Cookies.Append("refreshToken", refreshToken.Token, new CookieOptions
             {
                 HttpOnly = true,
@@ -92,6 +151,5 @@ namespace R.API.Controllers
 
             Response.Cookies.Append("role", user.Role?.Name ?? "User", cookieOptions);
         }
-
     }
 }

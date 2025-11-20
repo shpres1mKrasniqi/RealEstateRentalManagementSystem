@@ -22,6 +22,52 @@ namespace R.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("R.Domain.Entities.Client", b =>
+                {
+                    b.Property<int>("ClientId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ClientId"));
+
+                    b.Property<string>("Profession")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ClientId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("Clients");
+                });
+
+            modelBuilder.Entity("R.Domain.Entities.Owner", b =>
+                {
+                    b.Property<int>("OwnerId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OwnerId"));
+
+                    b.Property<string>("Company")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("OwnerId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("Owners");
+                });
+
             modelBuilder.Entity("R.Domain.Entities.RefreshToken", b =>
                 {
                     b.Property<int>("Id")
@@ -114,6 +160,28 @@ namespace R.Infrastructure.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("R.Domain.Entities.Client", b =>
+                {
+                    b.HasOne("R.Domain.Entities.User", "User")
+                        .WithOne("Client")
+                        .HasForeignKey("R.Domain.Entities.Client", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("R.Domain.Entities.Owner", b =>
+                {
+                    b.HasOne("R.Domain.Entities.User", "User")
+                        .WithOne("Owner")
+                        .HasForeignKey("R.Domain.Entities.Owner", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("R.Domain.Entities.RefreshToken", b =>
                 {
                     b.HasOne("R.Domain.Entities.User", "User")
@@ -143,6 +211,12 @@ namespace R.Infrastructure.Migrations
 
             modelBuilder.Entity("R.Domain.Entities.User", b =>
                 {
+                    b.Navigation("Client")
+                        .IsRequired();
+
+                    b.Navigation("Owner")
+                        .IsRequired();
+
                     b.Navigation("RefreshTokens");
                 });
 #pragma warning restore 612, 618

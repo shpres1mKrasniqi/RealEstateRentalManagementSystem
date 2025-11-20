@@ -19,6 +19,8 @@ namespace R.Domain.Entities
 
         public Role Role { get; set; }
         public ICollection<RefreshToken> RefreshTokens { get; set; }
+        public Owner Owner { get; set; }
+        public Client Client { get; set; }
 
     }
 }

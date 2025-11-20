@@ -56,6 +56,8 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IRefreshTokenRepositry, RefreshTokenRepository>();
 builder.Services.AddScoped<IRoleRepositry, RoleRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IOwnerRepository, OwnerRepository>();
+builder.Services.AddScoped<IClientRepository, ClientRepository>();
 
 
 builder.Services.AddControllers();
