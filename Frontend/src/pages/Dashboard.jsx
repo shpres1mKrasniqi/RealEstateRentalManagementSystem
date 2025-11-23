@@ -1,17 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import AddPropertyModal from '../components/AddPropertyModal';
+import { authFetch } from '../api/authFetch';
+import { createProperty } from '../api/propertyApi';
 
-
-const Sidebar = ({ isOpen, toggleSidebar }) => {
+const Sidebar = ({ isOpen, toggleSidebar, activeItem, setActiveItem }) => {
   return (
     <>
-
       {isOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden"
           onClick={toggleSidebar}
         />
       )}
-      
 
       <div className={`
         fixed lg:static inset-y-0 left-0 z-30
@@ -20,7 +20,6 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
         ${isOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0
         flex flex-col
       `}>
-     
         <div className="flex items-center justify-between p-6 border-b border-blue-700">
           <div className="flex items-center space-x-3">
             <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
@@ -30,21 +29,20 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
           </div>
         </div>
 
-
         <nav className="flex-1 px-4 py-6 space-y-2">
-          <NavItem icon="📊" text="Dashboard" active={true} />
-          <NavItem icon="👥" text="Users" />
-          <NavItem icon="📦" text="Products"/>
-          <NavItem icon="💰" text="Sales" />
-          <NavItem icon="📈" text="AddProperty" />
-          <NavItem icon="⚙️" text="Settings" />
+          <NavItem icon="📊" text="Dashboard" active={activeItem === 'Dashboard'} onClick={() => setActiveItem('Dashboard')} />
+          <NavItem icon="👥" text="Users" active={activeItem === 'Users'} onClick={() => setActiveItem('Users')} />
+          <NavItem icon="📦" text="Products" active={activeItem === 'Products'} onClick={() => setActiveItem('Products')} />
+          <NavItem icon="💰" text="Sales" active={activeItem === 'Sales'} onClick={() => setActiveItem('Sales')} />
+          <NavItem icon="📈" text="AddProperty" active={activeItem === 'AddProperty'} onClick={() => setActiveItem('AddProperty')} />
+          <NavItem icon="⚙️" text="Settings" active={activeItem === 'Settings'} onClick={() => setActiveItem('Settings')} />
         </nav>
 
         <div className="p-4 border-t border-blue-700">
           <div className="flex items-center space-x-3">
-            <img 
-              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" 
-              alt="Profile" 
+            <img
+              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face"
+              alt="Profile"
               className="w-10 h-10 rounded-full"
             />
             <div className="flex-1 min-w-0">
@@ -58,21 +56,21 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
   );
 };
 
-const NavItem = ({ icon, text, active = false }) => {
+const NavItem = ({ icon, text, active = false, onClick }) => {
   return (
-    <a
-      href="#"
+    <button
+      onClick={onClick}
       className={`
-        flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-200
-        ${active 
-          ? 'bg-blue-700 text-white shadow-lg' 
+        w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-200
+        ${active
+          ? 'bg-blue-700 text-white shadow-lg'
           : 'text-blue-100 hover:bg-blue-700 hover:text-white'
         }
       `}
     >
       <span className="text-lg">{icon}</span>
       <span className="font-medium">{text}</span>
-    </a>
+    </button>
   );
 };
 
@@ -80,9 +78,8 @@ const Header = ({ toggleSidebar }) => {
   return (
     <header className="bg-white shadow-sm border-b border-gray-200">
       <div className="flex items-center justify-between px-6 py-4">
-      
         <div className="flex items-center space-x-4">
-          <button 
+          <button
             onClick={toggleSidebar}
             className="lg:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100"
           >
@@ -102,7 +99,6 @@ const Header = ({ toggleSidebar }) => {
           </div>
         </div>
 
-   
         <div className="flex items-center space-x-4">
           <button className="relative p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -110,12 +106,12 @@ const Header = ({ toggleSidebar }) => {
             </svg>
             <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
           </button>
-          
+
           <div className="relative">
             <button className="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100">
-              <img 
-                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face" 
-                alt="Profile" 
+              <img
+                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face"
+                alt="Profile"
                 className="w-8 h-8 rounded-full"
               />
               <span className="text-sm font-medium text-gray-700">John</span>
@@ -148,36 +144,72 @@ const StatCard = ({ title, value, change, icon, color }) => {
 
 const Dashboard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [activeItem, setActiveItem] = useState('Dashboard');
+  const [isAddPropertyOpen, setIsAddPropertyOpen] = useState(false);
+  const [properties, setProperties] = useState([]);
 
-  const toggleSidebar = () => {
-    setSidebarOpen(!sidebarOpen);
+  const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
+
+  const fetchProperties = async () => {
+    try {
+      const ownerId = localStorage.getItem("userId");
+      if (!ownerId) return;
+
+      const res = await authFetch(`/property/my-properties/${ownerId}`);
+      if (!res.ok) throw new Error('Failed to fetch properties');
+      const data = await res.json();
+      setProperties(data);
+    } catch (err) {
+      console.error("Error fetching properties:", err);
+    }
   };
+
+  useEffect(() => {
+    fetchProperties();
+  }, []);
+
+  const handleAddPropertySubmit = async (propertyData) => {
+    try {
+      const res = await createProperty(propertyData);
+      setProperties([...properties, res]);
+      setIsAddPropertyOpen(false);
+      setActiveItem('Dashboard');
+    } catch (err) {
+      console.error('Error creating property:', err);
+      alert(err.message);
+    }
+  };
+
+  useEffect(() => {
+    if (activeItem === 'AddProperty') {
+      setIsAddPropertyOpen(true);
+    }
+  }, [activeItem]);
 
   return (
     <div className="flex h-screen bg-gray-50">
- 
-      <Sidebar isOpen={sidebarOpen} toggleSidebar={toggleSidebar} />
-      
-     
+      <Sidebar
+        isOpen={sidebarOpen}
+        toggleSidebar={toggleSidebar}
+        activeItem={activeItem}
+        setActiveItem={setActiveItem}
+      />
+
       <div className="flex-1 flex flex-col overflow-hidden">
-     
         <Header toggleSidebar={toggleSidebar} />
-        
-     
+
         <main className="flex-1 overflow-y-auto p-6">
-      
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-gray-900">Mirë se vini, John! 👋</h1>
             <p className="text-gray-600 mt-1">Këtu është përmbledhja e performancës suaj për sot</p>
           </div>
 
-          
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             <StatCard
-              title="Total Users"
-              value="12,458"
+              title="Total Properties"
+              value={properties.length}
               change={12.5}
-              icon="👥"
+              icon="🏠"
               color="bg-blue-100 text-blue-600"
             />
             <StatCard
@@ -203,9 +235,46 @@ const Dashboard = () => {
             />
           </div>
 
-         
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-lg font-semibold text-gray-900">My Properties</h2>
+              <button
+                onClick={() => setIsAddPropertyOpen(true)}
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                Add Property
+              </button>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-gray-200">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Address</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  {properties.map((property) => (
+                    <tr key={property.id}>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{property.title}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{property.address}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${property.price}</td>
+                      <td className="px-6 py-4 text-sm text-gray-500 truncate max-w-xs">{property.description}</td>
+                    </tr>
+                  ))}
+                  {properties.length === 0 && (
+                    <tr>
+                      <td colSpan="4" className="px-6 py-4 text-center text-sm text-gray-500">No properties found. Add one to get started!</td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-           
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
               <h2 className="text-lg font-semibold text-gray-900 mb-4">Aktiviteti i Fundit</h2>
               <div className="space-y-4">
@@ -232,7 +301,6 @@ const Dashboard = () => {
               </div>
             </div>
 
- 
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
               <h2 className="text-lg font-semibold text-gray-900 mb-4">Statistikat e Shpejta</h2>
               <div className="space-y-4">
@@ -248,7 +316,7 @@ const Dashboard = () => {
                       <span>{stat.value}</span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div 
+                      <div
                         className={`h-2 rounded-full ${stat.color}`}
                         style={{ width: stat.value }}
                       ></div>
@@ -260,6 +328,15 @@ const Dashboard = () => {
           </div>
         </main>
       </div>
+
+      <AddPropertyModal
+        isOpen={isAddPropertyOpen}
+        onClose={() => {
+          setIsAddPropertyOpen(false);
+          if (activeItem === 'AddProperty') setActiveItem('Dashboard');
+        }}
+        onAdd={handleAddPropertySubmit}
+      />
     </div>
   );
 };
