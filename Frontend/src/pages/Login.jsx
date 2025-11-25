@@ -11,7 +11,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [passwordShown, setPasswordShown] = useState(false);
-  
+
   const togglePasswordVisiblity = () => setPasswordShown((cur) => !cur);
   const navigate = useNavigate();
 
@@ -37,12 +37,16 @@ export default function Login() {
 
       const data = await response.json();
 
+      localStorage.setItem("userId", data.userId);
+      localStorage.setItem("role", data.role);
+      localStorage.setItem("name", data.name);
+
       switch (data.role) {
         case "Admin":
           navigate("/Dashboard");
           break;
         case "Client":
-          navigate("/Dashboard");
+          navigate("/properties");
           break;
         case "Owner":
           navigate("/Dashboard");
@@ -76,7 +80,7 @@ export default function Login() {
               Mirë se vini prapë! Ju lutem shkruani detajet tuaja.
             </p>
           </div>
-          
+
           <form className="mt-8 space-y-6" onSubmit={handleLogin}>
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">

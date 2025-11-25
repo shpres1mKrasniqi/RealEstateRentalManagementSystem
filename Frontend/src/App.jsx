@@ -4,18 +4,23 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import RegisterOwner from './pages/RegisterOwner';
 import RegisterClient from './pages/RegisterClient';
+import ClientProperties from './pages/ClientProperties';
+import MyApplications from './pages/MyApplications';
+import OwnerApplications from './pages/OwnerApplications';
+
 function App() {
   return (
- 
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Login />} />
-<Route path="/dashboard" element={<Dashboard />} />
-<Route path="/register-owner" element={<RegisterOwner />} />
-<Route path="/register-client" element={<RegisterClient />} />
-
-        </Routes>
-      </BrowserRouter>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/register-owner" element={<RegisterOwner />} />
+        <Route path="/register-client" element={<RegisterClient />} />
+        <Route path="/properties" element={<ClientProperties />} />
+        <Route path="/my-applications" element={<MyApplications />} />
+        <Route path="/owner-applications" element={<OwnerApplications />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

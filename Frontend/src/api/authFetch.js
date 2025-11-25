@@ -1,10 +1,17 @@
-const API_BASE = "https://localhost:7145/api"; // Gateway URL
+const API_BASE = "/api"; // Use relative path for Vite proxy
 
 export const authFetch = async (url, options = {}) => {
   options.credentials = "include"; // për cookie
-  options.headers = {
-    "Content-Type": "application/json",
+  const defaultHeaders = {
     Accept: "application/json",
+  };
+
+  if (!(options.body instanceof FormData)) {
+    defaultHeaders["Content-Type"] = "application/json";
+  }
+
+  options.headers = {
+    ...defaultHeaders,
     ...(options.headers || {}),
   };
 

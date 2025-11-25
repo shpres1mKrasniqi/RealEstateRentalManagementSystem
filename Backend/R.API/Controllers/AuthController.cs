@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using R.Application.DTOs;
 using R.Application.Services;
 using R.Domain.Entities;
-using R.Infrastructure.ADbContext;
+using R.Infrastructure.ApDbContext;
 
 namespace R.API.Controllers
 {
