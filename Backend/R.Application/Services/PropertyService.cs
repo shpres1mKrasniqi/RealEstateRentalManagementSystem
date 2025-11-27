@@ -53,6 +53,32 @@ namespace R.Application.Services
             return property == null ? null : MapToDto(property);
         }
 
+        public async Task UpdatePropertyAsync(int id, CreatePropertyDto propertyDto)
+        {
+            var existingProperty = await _propertyRepository.GetPropertyByIdAsync(id);
+            if (existingProperty == null)
+            {
+                throw new KeyNotFoundException($"Property with ID {id} not found.");
+            }
+
+            existingProperty.Title = propertyDto.Title;
+            existingProperty.Description = propertyDto.Description;
+            existingProperty.Address = propertyDto.Address;
+            existingProperty.Price = propertyDto.Price;
+            // Only update image if a new one is provided (handled by controller logic passing it in DTO)
+            if (!string.IsNullOrEmpty(propertyDto.ImageUrl))
+            {
+                existingProperty.ImageUrl = propertyDto.ImageUrl;
+            }
+
+            await _propertyRepository.UpdatePropertyAsync(existingProperty);
+        }
+
+        public async Task DeletePropertyAsync(int id)
+        {
+            await _propertyRepository.DeletePropertyAsync(id);
+        }
+
         private PropertyDto MapToDto(Property property)
         {
             return new PropertyDto

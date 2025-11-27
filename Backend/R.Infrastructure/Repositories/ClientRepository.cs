@@ -1,9 +1,11 @@
-﻿using R.Domain.Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using R.Domain.Entities;
 using R.Domain.Infra.Interfaces;
-using R.Infrastructure.ADbContext;
+using R.Infrastructure.ApDbContext;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace R.Infrastructure.Repositories
 {
@@ -18,6 +20,11 @@ namespace R.Infrastructure.Repositories
         public async Task AddAsync(Client client)
         {
             await _context.Clients.AddAsync(client);
+        }
+
+        public async Task<Client?> GetByUserIdAsync(int userId)
+        {
+            return await _context.Clients.FirstOrDefaultAsync(c => c.UserId == userId);
         }
     }
 }

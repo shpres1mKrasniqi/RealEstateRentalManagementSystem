@@ -2,7 +2,7 @@
 using R.Application.DTOs;
 using R.Domain.Entities;
 using R.Domain.Infra.Interfaces;
-using R.Infrastructure.ADbContext;
+using R.Infrastructure.ApDbContext;
 
 namespace R.Application.Services
 {

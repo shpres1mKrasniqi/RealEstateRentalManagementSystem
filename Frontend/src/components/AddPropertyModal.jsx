@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const AddPropertyModal = ({ isOpen, onClose, onAdd }) => {
+const AddPropertyModal = ({ isOpen, onClose, onAdd, initialData = null }) => {
     const [formData, setFormData] = useState({
         title: '',
         description: '',
@@ -8,6 +8,26 @@ const AddPropertyModal = ({ isOpen, onClose, onAdd }) => {
         price: '',
         image: null
     });
+
+    React.useEffect(() => {
+        if (initialData) {
+            setFormData({
+                title: initialData.title || '',
+                description: initialData.description || '',
+                address: initialData.address || '',
+                price: initialData.price || '',
+                image: null // Keep null as we don't want to show the file input populated
+            });
+        } else {
+            setFormData({
+                title: '',
+                description: '',
+                address: '',
+                price: '',
+                image: null
+            });
+        }
+    }, [initialData, isOpen]);
 
     const handleChange = (e) => {
         const { name, value, files } = e.target;
@@ -34,14 +54,17 @@ const AddPropertyModal = ({ isOpen, onClose, onAdd }) => {
         // onClose is handled by parent after success
     };
 
+
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-            <div className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden">
-                <div className="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-                    <h3 className="text-lg font-semibold text-gray-900">Add New Property</h3>
-                    <button onClick={onClose} className="text-gray-400 hover:text-gray-500">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+            <div className="bg-white rounded-lg w-full max-w-md mx-4 overflow-hidden shadow-xl">
+                <div className="flex justify-between items-center p-4 border-b">
+                    <h3 className="text-lg font-semibold text-gray-900">
+                        {initialData ? 'Update Property' : 'Add Property'}
+                    </h3>
+                    <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                         </svg>
@@ -129,7 +152,7 @@ const AddPropertyModal = ({ isOpen, onClose, onAdd }) => {
                             type="submit"
                             className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
                         >
-                            Add Property
+                            {initialData ? 'Update Property' : 'Add Property'}
                         </button>
                     </div>
                 </form>
