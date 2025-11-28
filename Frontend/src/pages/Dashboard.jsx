@@ -31,10 +31,8 @@ const Sidebar = ({ isOpen, toggleSidebar, activeItem, setActiveItem }) => {
 
         <nav className="flex-1 px-4 py-6 space-y-2">
           <NavItem icon="📊" text="Dashboard" active={activeItem === 'Dashboard'} onClick={() => setActiveItem('Dashboard')} />
-          <NavItem icon="👥" text="Users" active={activeItem === 'Users'} onClick={() => setActiveItem('Users')} />
-          <NavItem icon="📦" text="Products" active={activeItem === 'Products'} onClick={() => setActiveItem('Products')} />
-          <NavItem icon="💰" text="Sales" active={activeItem === 'Sales'} onClick={() => setActiveItem('Sales')} />
           <NavItem icon="📈" text="AddProperty" active={activeItem === 'AddProperty'} onClick={() => setActiveItem('AddProperty')} />
+          <NavItem icon="📋" text="Applications" active={activeItem === 'Applications'} onClick={() => window.location.href = '/owner-applications'} />
           <NavItem icon="⚙️" text="Settings" active={activeItem === 'Settings'} onClick={() => setActiveItem('Settings')} />
         </nav>
 
@@ -152,10 +150,8 @@ const Dashboard = () => {
 
   const fetchProperties = async () => {
     try {
-      const ownerId = localStorage.getItem("userId");
-      if (!ownerId) return;
-
-      const res = await authFetch(`/property/my-properties/${ownerId}`);
+      // No need to pass ownerId, backend derives it from token
+      const res = await authFetch(`/property/my-properties`);
       if (!res.ok) throw new Error('Failed to fetch properties');
       const data = await res.json();
       setProperties(data);

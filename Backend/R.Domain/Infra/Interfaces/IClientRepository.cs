@@ -8,5 +8,6 @@ namespace R.Domain.Infra.Interfaces
     public interface IClientRepository
     {
         Task AddAsync(Client client);
+        Task<Client?> GetByUserIdAsync(int userId);
     }
 }
