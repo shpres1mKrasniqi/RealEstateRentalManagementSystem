@@ -22,5 +22,7 @@ namespace R.Domain.Entities
 
         [ForeignKey("ClientId")]
         public Client Client { get; set; }
+
+        public ICollection<Contract> Contracts { get; set; }    
     }
 }

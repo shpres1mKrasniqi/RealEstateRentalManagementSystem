@@ -12,5 +12,7 @@ namespace R.Domain.Entities
         public string Company { get; set; }
 
         public User User { get; set; }
+
+        public ICollection<Contract> Contracts { get; set; }
     }
 }

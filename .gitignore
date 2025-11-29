@@ -76,3 +76,14 @@ build/
 
 # Visual Studio
 .vs/
+Backend/R.Infrastructure/Migrations/20251122231502_AddPropertyTable.cs
+Backend/R.Infrastructure/Migrations/20251122231502_AddPropertyTable.Designer.cs
+Backend/R.Infrastructure/Migrations/20251123170730_AddIsActiveToProperty.Designer.cs
+Backend/R.Infrastructure/Migrations/20251123170730_AddIsActiveToProperty.cs
+Backend/R.Infrastructure/Migrations/20251123174158_AddImageUrlToProperty.cs
+Backend/R.Infrastructure/Migrations/20251123174158_AddImageUrlToProperty.Designer.cs
+Backend/R.Infrastructure/Migrations/20251125201808_AddApplicationsTable.cs
+Backend/R.Infrastructure/Migrations/20251125201808_AddApplicationsTable.Designer.cs
+Backend/R.Infrastructure/Migrations/20251128135719_Pull.cs
+Backend/R.Infrastructure/Migrations/20251128135719_Pull.Designer.cs
+Frontend/package-lock.json

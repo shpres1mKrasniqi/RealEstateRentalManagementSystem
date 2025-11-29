@@ -19,6 +19,7 @@ namespace R.Infrastructure.ApDbContext
         public DbSet<Property> Properties { get; set; }
         public DbSet<Application> Applications { get; set; }
 
+        public DbSet<Contract> Contracts { get; set; }  
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -62,10 +63,27 @@ namespace R.Infrastructure.ApDbContext
 
             modelBuilder.Entity<Application>()
                 .HasOne(a => a.Client)
-                .WithMany() // Assuming Client doesn't have a collection of Applications yet
+                .WithMany()
                 .HasForeignKey(a => a.ClientId)
-                .OnDelete(DeleteBehavior.Restrict); // Prevent deleting client if they have applications, or use Cascade if preferred. Let's use Restrict to be safe or Cascade? Usually Cascade for Client deletion is fine. Let's stick to Cascade for simplicity.
+                .OnDelete(DeleteBehavior.Restrict);
 
+            modelBuilder.Entity<Contract>()
+    .HasOne(c => c.Client)
+    .WithMany(c => c.Contracts)
+    .HasForeignKey(c => c.ClientId)
+    .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Contract>()
+    .HasOne(c => c.Owner)
+    .WithMany(o => o.Contracts)
+    .HasForeignKey(c => c.OwnerId)
+    .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Contract>()
+    .HasOne(c => c.Application)
+    .WithMany(a => a.Contracts)
+    .HasForeignKey(c => c.ApplicationId)
+    .OnDelete(DeleteBehavior.Restrict);
         }
     }
 
