@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
@@ -27,6 +26,7 @@ export default function Login() {
       const response = await authFetch("/auth/login", {
         method: "POST",
         body: JSON.stringify({ email, password }),
+        credentials: "include", // dërgon cookie në backend
       });
 
       if (!response.ok) {
@@ -37,10 +37,12 @@ export default function Login() {
 
       const data = await response.json();
 
-      localStorage.setItem("userId", data.userId);
-      localStorage.setItem("role", data.role);
-      localStorage.setItem("name", data.name);
+      // Ruajtja në localStorage nuk është më e nevojshme, token është në cookie HttpOnly
+      // localStorage.setItem("userId", data.userId);
+      // localStorage.setItem("role", data.role);
+      // localStorage.setItem("name", data.name);
 
+      // Navigimi bazuar në rol
       switch (data.role) {
         case "Admin":
           navigate("/Dashboard");

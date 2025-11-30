@@ -29,8 +29,10 @@ namespace R.Domain.Entities
 
         public Owner Owner { get; set; }
 
-        public Client Client { get; set; }   
+        public Client Client { get; set; }
 
+        public string OwnerSignature { get; set; }  
+        public string ClientSignature { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;  
 
 

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import AddPropertyModal from '../components/AddPropertyModal';
 import { authFetch } from '../api/authFetch';
 import { createProperty } from '../api/propertyApi';
-
 const Sidebar = ({ isOpen, toggleSidebar, activeItem, setActiveItem }) => {
   return (
     <>
@@ -34,6 +33,8 @@ const Sidebar = ({ isOpen, toggleSidebar, activeItem, setActiveItem }) => {
           <NavItem icon="📈" text="AddProperty" active={activeItem === 'AddProperty'} onClick={() => setActiveItem('AddProperty')} />
           <NavItem icon="📋" text="Applications" active={activeItem === 'Applications'} onClick={() => window.location.href = '/owner-applications'} />
           <NavItem icon="⚙️" text="Settings" active={activeItem === 'Settings'} onClick={() => setActiveItem('Settings')} />
+
+            
         </nav>
 
         <div className="p-4 border-t border-blue-700">

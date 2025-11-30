@@ -27,5 +27,9 @@ namespace R.Application.DTOs
         public string ContractStatus { get; set; }
         public DateTime CreatedAt { get; set; }
         public string ContractNumber { get; set; }
+
+        public string OwnerSignature { get; set; }
+
+        public string ClientSignature { get; set; }
     }
 }

@@ -26,5 +26,11 @@ namespace R.Infrastructure.Repositories
         {
             return await _context.Clients.FirstOrDefaultAsync(c => c.UserId == userId);
         }
+        public async Task<Client> GetByIdAsync(int clientId)
+        {
+            return await _context.Clients
+                .Include(c => c.User)
+                .FirstOrDefaultAsync(c => c.ClientId == clientId);
+        }
     }
 }

@@ -9,5 +9,6 @@ namespace R.Domain.Infra.Interfaces
     {
         Task AddAsync(Client client);
         Task<Client?> GetByUserIdAsync(int userId);
+        Task<Client> GetByIdAsync(int clientId);
     }
 }

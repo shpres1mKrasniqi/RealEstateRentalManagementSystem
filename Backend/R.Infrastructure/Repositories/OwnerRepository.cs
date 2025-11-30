@@ -31,6 +31,13 @@ namespace R.Infrastructure.Repositories
         {
             return await _context.Owners.Include(o => o.User).ToListAsync();
         }
+        public async Task<Owner> GetByIdAsync(int ownerId)
+        {
+            return await _context.Owners
+                .Include(o => o.User)
+                .FirstOrDefaultAsync(o => o.OwnerId == ownerId);
+        }
+
 
     }
 }

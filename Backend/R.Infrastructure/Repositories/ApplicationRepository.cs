@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using R.Domain.Entities;
+using R.Domain.Enums;
 using R.Domain.Infra.Interfaces;
 using R.Infrastructure.ApDbContext;
 using System.Collections.Generic;
@@ -63,5 +64,17 @@ namespace R.Infrastructure.Repositories
         {
             return await _context.Applications.AnyAsync(a => a.PropertyId == propertyId && a.ClientId == clientId);
         }
+
+        public async Task<IEnumerable<Application>> GetAcceptedByOwnerId(int ownerId)
+        {
+            return await _context.Applications
+                .Include(a => a.Client)
+                    .ThenInclude(c => c.User)
+                .Include(a => a.Property)
+                .Where(a => a.Property.OwnerId == ownerId && a.Status == ApplicationStatus.Accepted)
+                .ToListAsync();
+        }
+
+
     }
 }

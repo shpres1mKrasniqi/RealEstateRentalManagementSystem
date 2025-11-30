@@ -10,5 +10,6 @@ namespace R.Domain.Infra.Interfaces
         Task AddAsync(Owner owner);
         Task<Owner> GetByUserIdAsync(int userId);
         Task<IEnumerable<Owner>> GetAllOwnersAsync();
+        Task<Owner> GetByIdAsync(int ownerId);
     }
 }

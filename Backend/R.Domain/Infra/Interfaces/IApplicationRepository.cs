@@ -12,5 +12,7 @@ namespace R.Domain.Infra.Interfaces
         Task<IEnumerable<Application>> GetByOwnerIdAsync(int ownerId);
         Task UpdateAsync(Application application);
         Task<bool> ExistsAsync(int propertyId, int clientId);
+        Task<IEnumerable<Application>> GetAcceptedByOwnerId(int ownerId);
+
     }
 }

@@ -18,5 +18,8 @@ namespace R.Application.Services
 
         Task UpdateContractAsync(int id, ContractStatus status);
 
+        Task SignContractAsync(int contractId, int clientId);
+
+      
     }
-}
+} 

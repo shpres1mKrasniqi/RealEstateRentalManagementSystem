@@ -6,6 +6,8 @@ using R.Application.Services;
 using R.Domain.Entities;
 using R.Domain.Enums;
 using R.Domain.Infra.Interfaces;
+using R.Infrastructure.Repositories;
+using System.Reflection.Metadata.Ecma335;
 using System.Security.Claims;
 
 namespace R.API.Controllers
@@ -17,17 +19,20 @@ namespace R.API.Controllers
         private readonly IContractService _contractService;
         private readonly IOwnerRepository _ownerRepository;
         private readonly IClientRepository _clientRepository;
+        private readonly IApplicationRepository _applicationRepository;
 
 
 
         public ContractController(
             IContractService contractService,
             IOwnerRepository ownerRepository,
-            IClientRepository clientRepository)
+            IClientRepository clientRepository,
+            IApplicationRepository applicationRepository)
         {
             _contractService = contractService;
             _ownerRepository = ownerRepository;
             _clientRepository = clientRepository;
+            _applicationRepository = applicationRepository;
         }
 
         [HttpPost("CreateContract")]
@@ -57,8 +62,34 @@ namespace R.API.Controllers
 
 
         }
+        [HttpGet("owner/accepted-applications")]
+        [Authorize(Roles = "Owner")]
+        public async Task<IActionResult> GetAcceptedApplicationsForOwner()
+        {
+            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "0");
+
+            var owner = await _ownerRepository.GetByUserIdAsync(userId);
+            if (owner == null)
+                return Unauthorized("Vetëm pronarët mund t'i shohin aplikimet e pranuara");
+
+            var apps = await _applicationRepository.GetAcceptedByOwnerId(owner.OwnerId);
+
+       
+            var dtoList = apps.Select(a => new OwnerApplicationDto
+            {
+                Id = a.Id,
+                PropertyTitle = a.Property?.Title ?? "",
+                ClientName = a.Client?.User?.Name ?? "",
+                ApplicationDate = a.ApplicationDate,
+                Status = a.Status.ToString()
+            }).ToList();
+
+            return Ok(dtoList);
+        }
+
 
         [HttpGet("{id}")]
+        [Authorize]
         public async Task<IActionResult> GetContract(int id)
         {
             try
@@ -88,6 +119,7 @@ namespace R.API.Controllers
         }
 
         [HttpGet("my-contracts")]
+        [Authorize]
         public async Task<IActionResult> GetMyContracts()
         {
 
@@ -117,7 +149,7 @@ namespace R.API.Controllers
         }
 
         [HttpPut("{id}/status")]
-
+        [Authorize]
         public async Task<IActionResult> UpdateContractStatus(int id, [FromBody] ContractStatus status)
         {
             var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "0");    
@@ -141,5 +173,26 @@ namespace R.API.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+        [HttpPut("{id}/sign")]
+[Authorize(Roles = "Client")]
+public async Task<IActionResult> SignContract(int id)
+{
+    var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "0");
+    var client = await _clientRepository.GetByUserIdAsync(userId);
+
+    if (client == null)
+        return Unauthorized("Duhet të jesh klient për të nënshkruar kontratën");
+
+    var contract = await _contractService.GetContractByIdAsync(id);
+
+    if (contract.ClientId != client.ClientId)
+        return Unauthorized("Nuk mund të nënshkruani kontrata të tjera");
+
+    await _contractService.SignContractAsync(id, client.ClientId);
+
+    return Ok("Kontrata u nënshkrua me sukses");
+}
+
     }
 }
