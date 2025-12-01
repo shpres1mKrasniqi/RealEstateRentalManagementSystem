@@ -7,10 +7,20 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies & builds
 node_modules
 dist
 dist-ssr
 *.local
+
+# Vite cache (duhet patjetër)
+.vite/
+
+# Temporary Vite chunk files (emra random që po i sheh)
+*.chunk.*
+*.hot-update.*
+*-*.js
+*-*.css
 
 # Editor directories and files
 .vscode/*
