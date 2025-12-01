@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { toPng } from 'html-to-image';
 import { jsPDF } from 'jspdf';
+import { authFetch } from "../api/authFetch";
 
 const ContractView = ({ contractId }) => {
   const [contract, setContract] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Nëse contractId mungon → merre kontratën automatikisht
     if (!contractId) {
       fetchMyContract();
     } else {
@@ -17,19 +17,14 @@ const ContractView = ({ contractId }) => {
 
   const fetchMyContract = async () => {
     try {
-      const response = await fetch('/api/contract/my-contracts', {
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        }
-      });
+      const response = await authFetch('/contract/my-contracts');
 
       if (!response.ok) return;
 
       const contracts = await response.json();
 
       if (contracts.length > 0) {
-        const myContract = contracts[0];
-        fetchContract(myContract.id);
+        fetchContract(contracts[0].id);
       }
     } catch (error) {
       console.error("Error fetching my contracts:", error);
@@ -38,18 +33,14 @@ const ContractView = ({ contractId }) => {
 
   const fetchContract = async (id) => {
     try {
-      const response = await fetch(`/api/contract/${id}`, {
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        }
-      });
+      const response = await authFetch(`/contract/${id}`);
 
       if (response.ok) {
-        const contractData = await response.json();
-        setContract(contractData);
+        const data = await response.json();
+        setContract(data);
       }
     } catch (error) {
-      console.error('Error fetching contract:', error);
+      console.error("Error fetching contract:", error);
     } finally {
       setLoading(false);
     }
@@ -89,28 +80,29 @@ const ContractView = ({ contractId }) => {
     <div className="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
 
-        {/* Titulli */}
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
             Kontrata e Qirasë
           </h1>
-          <p className="text-gray-600">Kontrata u gjenerua automatikisht nga sistemi</p>
+          <p className="text-gray-600">
+            Kontrata u gjenerua automatikisht nga sistemi
+          </p>
         </div>
 
-        {/* BODY */}
         <div className="bg-white shadow-xl rounded-lg overflow-hidden print:shadow-none">
 
           <div className="bg-gradient-to-r from-blue-600 to-purple-700 text-white p-8 text-center">
             <h2 className="text-2xl font-bold mb-2">KONTRATË QIRAJE BANESE</h2>
             <p className="text-blue-100">Nr. i Kontratës: {contract.contractNumber}</p>
-            <p className="text-blue-100">Data e Gjenerimit: {new Date(contract.createdAt).toLocaleDateString('sq-AL')}</p>
+            <p className="text-blue-100">
+              Data e Gjenerimit: {new Date(contract.createdAt).toLocaleDateString('sq-AL')}
+            </p>
           </div>
 
           <div className="contract-content p-8 space-y-6">
-            {/* Këtu vazhdon përmbajtja e kontratës siç e kishe */}
+            
           </div>
 
-          {/* Butonat */}
           <div className="bg-gray-50 px-8 py-6 border-t border-gray-200 flex flex-wrap justify-center gap-4 print:hidden">
             <button
               onClick={printContract}

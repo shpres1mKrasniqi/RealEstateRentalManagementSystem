@@ -1,30 +1,35 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Suspense, lazy } from "react";
 
-import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
-import RegisterOwner from './pages/RegisterOwner';
-import RegisterClient from './pages/RegisterClient';
-import ClientProperties from './pages/ClientProperties';
-import MyApplications from './pages/MyApplications';
-import OwnerApplications from './pages/OwnerApplications';
-import ContractView from './pages/ContractView';
-import ClientContracts from './pages/ClientContracts';
-import CreateContract from './pages/CreateContract';
+
+const Login = lazy(() => import("./pages/Login"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const RegisterOwner = lazy(() => import("./pages/RegisterOwner"));
+const RegisterClient = lazy(() => import("./pages/RegisterClient"));
+const ClientProperties = lazy(() => import("./pages/ClientProperties"));
+const MyApplications = lazy(() => import("./pages/MyApplications"));
+const OwnerApplications = lazy(() => import("./pages/OwnerApplications"));
+const ContractView = lazy(() => import("./pages/ContractView"));
+const ClientContracts = lazy(() => import("./pages/ClientContracts"));
+const CreateContract = lazy(() => import("./pages/CreateContract"));
+
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Login />} />
-             <Route path="/CreateContract" element={<CreateContract />} />
-         <Route path="/ContractView" element={<ContractView />} />
-                <Route path="/ClientContracts" element={<ClientContracts />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/register-owner" element={<RegisterOwner />} />
-        <Route path="/register-client" element={<RegisterClient />} />
-        <Route path="/properties" element={<ClientProperties />} />
-        <Route path="/my-applications" element={<MyApplications />} />
-        <Route path="/owner-applications" element={<OwnerApplications />} />
-      </Routes>
+      <Suspense fallback={<div className="text-center mt-10">Loading...</div>}>
+        <Routes>
+          <Route path="/" element={<Login />} />
+          <Route path="/CreateContract" element={<CreateContract />} />
+          <Route path="/ContractView" element={<ContractView />} />
+          <Route path="/ClientContracts" element={<ClientContracts />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/register-owner" element={<RegisterOwner />} />
+          <Route path="/register-client" element={<RegisterClient />} />
+          <Route path="/properties" element={<ClientProperties />} />
+          <Route path="/my-applications" element={<MyApplications />} />
+          <Route path="/owner-applications" element={<OwnerApplications />} />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

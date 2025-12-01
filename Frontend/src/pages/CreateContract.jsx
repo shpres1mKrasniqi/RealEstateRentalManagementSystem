@@ -12,8 +12,6 @@ function CreateContract() {
         endDate: ""
     });
 
-    const token = localStorage.getItem("token");
-
     useEffect(() => {
         fetchAcceptedApplications();
         fetchMyContracts();
@@ -21,13 +19,14 @@ function CreateContract() {
 
     const fetchAcceptedApplications = async () => {
         try {
-            const res = await authFetch("/contract/owner/accepted-applications", {
-                headers: { "Authorization": `Bearer ${token}` }
-            });
+            const res = await authFetch("/contract/owner/accepted-applications");
+
+            if (!res.ok) {
+                console.log("Error loading accepted apps:", res.status);
+                return;
+            }
 
             const data = await res.json();
-            console.log("Accepted apps:", data);
-
             setAcceptedApplications(Array.isArray(data) ? data : []);
         } catch (err) {
             console.log("Error loading accepted apps:", err);
@@ -36,13 +35,14 @@ function CreateContract() {
 
     const fetchMyContracts = async () => {
         try {
-            const res = await authFetch("/contract/my-contracts", {
-                headers: { "Authorization": `Bearer ${token}` }
-            });
+            const res = await authFetch("/contract/my-contracts");
+
+            if (!res.ok) {
+                console.log("Error loading contracts:", res.status);
+                return;
+            }
 
             const data = await res.json();
-            console.log("Contracts:", data);
-
             setContracts(Array.isArray(data) ? data : []);
         } catch (err) {
             console.log("Error loading contracts:", err);
@@ -72,10 +72,6 @@ function CreateContract() {
 
             const res = await authFetch("/contract/CreateContract", {
                 method: "POST",
-                headers: {
-                    "Authorization": `Bearer ${token}`,
-                    "Content-Type": "application/json"
-                },
                 body: JSON.stringify(contractData)
             });
 
@@ -98,7 +94,7 @@ function CreateContract() {
         <div className="p-6">
             <h1 className="text-2xl font-bold mb-6">Menaxhimi i Kontratave</h1>
 
-            {/* LISTA E APLIKIMEVE TË PRANUARA */}
+
             <div className="mb-8">
                 <h2 className="text-xl font-semibold mb-4">Aplikimet e pranuara</h2>
 
@@ -122,7 +118,7 @@ function CreateContract() {
                 ))}
             </div>
 
-            {/* LISTA E KONTRATAVE */}
+          
             <div>
                 <h2 className="text-xl font-semibold mb-4">Kontratat e mia</h2>
 
@@ -146,7 +142,7 @@ function CreateContract() {
                 ))}
             </div>
 
-            {/* MODALI PËR KRIJIM KONTRATE */}
+
             {showCreateForm && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
                     <div className="bg-white p-6 rounded-lg w-96 shadow-lg">

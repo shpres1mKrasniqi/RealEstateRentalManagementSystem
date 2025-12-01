@@ -26,7 +26,7 @@ export default function Login() {
       const response = await authFetch("/auth/login", {
         method: "POST",
         body: JSON.stringify({ email, password }),
-        credentials: "include", // dërgon cookie në backend
+        credentials: "include", 
       });
 
       if (!response.ok) {
@@ -37,12 +37,6 @@ export default function Login() {
 
       const data = await response.json();
 
-      // Ruajtja në localStorage nuk është më e nevojshme, token është në cookie HttpOnly
-      // localStorage.setItem("userId", data.userId);
-      // localStorage.setItem("role", data.role);
-      // localStorage.setItem("name", data.name);
-
-      // Navigimi bazuar në rol
       switch (data.role) {
         case "Admin":
           navigate("/Dashboard");

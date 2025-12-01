@@ -33,8 +33,8 @@ const Sidebar = ({ isOpen, toggleSidebar, activeItem, setActiveItem }) => {
           <NavItem icon="📈" text="AddProperty" active={activeItem === 'AddProperty'} onClick={() => setActiveItem('AddProperty')} />
           <NavItem icon="📋" text="Applications" active={activeItem === 'Applications'} onClick={() => window.location.href = '/owner-applications'} />
           <NavItem icon="⚙️" text="Settings" active={activeItem === 'Settings'} onClick={() => setActiveItem('Settings')} />
-
-            
+  <NavItem icon="📋" text="Aplikimet e mija" active={activeItem === 'Aplikimet e mija'} onClick={() => window.location.href = '/my-applications'} />
+             <NavItem icon="📋" text="Kontratat e Klientit" active={activeItem === 'Kontratat e Klientit'} onClick={() => window.location.href = '/ClientContracts'} />
         </nav>
 
         <div className="p-4 border-t border-blue-700">
@@ -151,7 +151,7 @@ const Dashboard = () => {
 
   const fetchProperties = async () => {
     try {
-      // No need to pass ownerId, backend derives it from token
+    
       const res = await authFetch(`/property/my-properties`);
       if (!res.ok) throw new Error('Failed to fetch properties');
       const data = await res.json();

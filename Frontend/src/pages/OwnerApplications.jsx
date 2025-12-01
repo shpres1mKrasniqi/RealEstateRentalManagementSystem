@@ -26,7 +26,7 @@ export default function OwnerApplications() {
         try {
             await updateApplicationStatus(applicationId, status);
             toast.success(`Application ${status === 1 ? 'accepted' : 'rejected'} successfully`);
-            fetchApplications(); // Refresh the list
+            fetchApplications(); 
         } catch (error) {
             toast.error('Failed to update application status');
             console.error(error);

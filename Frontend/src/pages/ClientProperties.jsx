@@ -10,7 +10,7 @@ const ClientProperties = () => {
     const [owners, setOwners] = useState([]);
     const [filters, setFilters] = useState({
         ownerId: '',
-        isActive: true // Default to active properties
+        isActive: true 
     });
     const [selectedProperty, setSelectedProperty] = useState(null);
     const [open, setOpen] = useState(false);
@@ -90,7 +90,7 @@ const ClientProperties = () => {
         <div className="min-h-screen bg-gray-50 p-8">
             <ToastContainer />
             <div className="max-w-7xl mx-auto">
-                {/* Header with Navigation */}
+             
                 <div className="flex justify-between items-center mb-8">
                     <h1 className="text-3xl font-bold text-gray-900">Available Properties</h1>
                     <button
@@ -104,7 +104,7 @@ const ClientProperties = () => {
                     </button>
                 </div>
 
-                {/* Filters */}
+               
                 <div className="bg-white p-6 rounded-lg shadow-md mb-8 flex flex-wrap gap-4 items-end">
                     <div className="w-full md:w-1/3">
                         <label className="block text-sm font-medium text-gray-700 mb-2">Filter by Owner</label>
@@ -138,7 +138,7 @@ const ClientProperties = () => {
                     </div>
                 </div>
 
-                {/* Property Grid */}
+             
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {properties.map(property => (
                         <div key={property.id} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 cursor-pointer" onClick={() => handleOpen(property)}>
@@ -172,11 +172,11 @@ const ClientProperties = () => {
                     </div>
                 )}
 
-                {/* Details Modal */}
+          
                 {open && selectedProperty && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overflow-x-hidden bg-black/50 backdrop-blur-sm p-4 md:p-0">
                         <div className="relative w-full max-w-2xl max-h-full rounded-lg bg-white shadow-2xl ring-1 ring-gray-200">
-                            {/* Header */}
+                        
                             <div className="flex items-center justify-between border-b p-4 md:p-5 rounded-t">
                                 <h3 className="text-xl font-semibold text-gray-900">
                                     {selectedProperty.title}
@@ -192,7 +192,7 @@ const ClientProperties = () => {
                                     <span className="sr-only">Close modal</span>
                                 </button>
                             </div>
-                            {/* Body */}
+                     
                             <div className="p-4 md:p-5 space-y-4 max-h-[60vh] overflow-y-auto">
                                 <div className="h-64 bg-gray-200 rounded-lg flex items-center justify-center text-gray-500 mb-4 overflow-hidden">
                                     {selectedProperty.imageUrl ? (
@@ -227,7 +227,7 @@ const ClientProperties = () => {
                                     </div>
                                 </div>
                             </div>
-                            {/* Footer */}
+                  
                             <div className="flex items-center justify-end rounded-b border-t border-gray-200 p-4 md:p-5 space-x-2">
                                 <button
                                     onClick={handleClose}
