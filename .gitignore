@@ -87,3 +87,7 @@ Backend/R.Infrastructure/Migrations/20251125201808_AddApplicationsTable.Designer
 Backend/R.Infrastructure/Migrations/20251128135719_Pull.cs
 Backend/R.Infrastructure/Migrations/20251128135719_Pull.Designer.cs
 Frontend/package-lock.json
+Backend/R.API/wwwroot/images/4d12dd28-8191-49f3-b546-3f53c4c59090_Shtepi2.jpg
+Backend/R.API/wwwroot/images/792afdcd-8d32-4b20-bc79-9c21bf1f9984_pexels-binyaminmellish-186077.jpg
+Backend/R.API/wwwroot/images/e2619482-e4c5-4690-beb5-c6ce1300951c_1.jpg
+Backend/R.API/wwwroot/images/f17ed256-4a1f-4479-9b71-8f6becbd12e1_1.jpg
