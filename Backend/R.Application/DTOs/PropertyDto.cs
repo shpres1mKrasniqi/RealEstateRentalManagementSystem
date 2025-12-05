@@ -19,6 +19,8 @@ namespace R.Application.DTOs
         public string? ImageUrl { get; set; }
         public DateTime CreatedAt { get; set; }
         public OwnerDto Owner { get; set; }
+        public double AverageRating { get; set; }
+        public int TotalReviews { get; set; }
     }
 
 

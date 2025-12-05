@@ -22,7 +22,7 @@ namespace R.API.Controllers
 
         [HttpPost]
         [Authorize(Roles = "Owner")]
-        public async Task<IActionResult> CreateProperty([FromForm] R.API.Models.CreatePropertyRequest request)
+        public async Task<IActionResult> CreateProperty([FromForm] CreatePropertyRequest request)
         {
             var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "0");
             var owner = await _ownerRepository.GetByUserIdAsync(userId);
@@ -84,7 +84,7 @@ namespace R.API.Controllers
 
         [HttpPut("{id}")]
         [Authorize(Roles = "Owner")]
-        public async Task<IActionResult> UpdateProperty(int id, [FromForm] R.API.Models.CreatePropertyRequest request)
+        public async Task<IActionResult> UpdateProperty(int id, [FromForm] CreatePropertyRequest request)
         {
             var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "0");
             var owner = await _ownerRepository.GetByUserIdAsync(userId);

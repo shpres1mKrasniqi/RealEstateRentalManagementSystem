@@ -81,6 +81,9 @@ namespace R.Application.Services
 
         private PropertyDto MapToDto(Property property)
         {
+
+            var averageRating = 0.0;
+            var totalReviews = 0;
             return new PropertyDto
             {
                 Id = property.Id,
@@ -92,6 +95,8 @@ namespace R.Application.Services
                 IsActive = property.IsActive,
                 ImageUrl = property.ImageUrl,
                 CreatedAt = property.CreatedAt,
+                AverageRating = averageRating,
+                TotalReviews = totalReviews,
                 Owner = property.Owner != null ? new OwnerDto 
                 { 
                     OwnerId = property.Owner.OwnerId, 
@@ -99,5 +104,7 @@ namespace R.Application.Services
                 } : null
             };
         }
+        
+
     }
 }

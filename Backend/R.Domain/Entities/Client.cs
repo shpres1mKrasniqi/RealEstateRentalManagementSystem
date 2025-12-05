@@ -14,5 +14,7 @@ namespace R.Domain.Entities
         public User User { get; set; }
 
         public ICollection<Contract> Contracts { get; set; }
+
+        public ICollection<Rating> Ratings { get; set; }
     }
 }

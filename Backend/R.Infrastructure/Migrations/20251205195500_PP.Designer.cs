@@ -12,8 +12,8 @@ using R.Infrastructure.ApDbContext;
 namespace R.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20251129181246_Kontratat")]
-    partial class Kontratat
+    [Migration("20251205195500_PP")]
+    partial class PP
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -91,6 +91,10 @@ namespace R.Infrastructure.Migrations
                     b.Property<int>("ClientId")
                         .HasColumnType("int");
 
+                    b.Property<string>("ClientSignature")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -103,6 +107,10 @@ namespace R.Infrastructure.Migrations
 
                     b.Property<int>("OwnerId")
                         .HasColumnType("int");
+
+                    b.Property<string>("OwnerSignature")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("PropertyId")
                         .HasColumnType("int");
@@ -187,6 +195,38 @@ namespace R.Infrastructure.Migrations
                     b.HasIndex("OwnerId");
 
                     b.ToTable("Properties");
+                });
+
+            modelBuilder.Entity("R.Domain.Entities.Rating", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClientId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Comment")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PropertyId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("PropertyId");
+
+                    b.ToTable("Ratings");
                 });
 
             modelBuilder.Entity("R.Domain.Entities.RefreshToken", b =>
@@ -360,6 +400,25 @@ namespace R.Infrastructure.Migrations
                     b.Navigation("Owner");
                 });
 
+            modelBuilder.Entity("R.Domain.Entities.Rating", b =>
+                {
+                    b.HasOne("R.Domain.Entities.Client", "Client")
+                        .WithMany("Ratings")
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("R.Domain.Entities.Property", "Property")
+                        .WithMany("Ratings")
+                        .HasForeignKey("PropertyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Client");
+
+                    b.Navigation("Property");
+                });
+
             modelBuilder.Entity("R.Domain.Entities.RefreshToken", b =>
                 {
                     b.HasOne("R.Domain.Entities.User", "User")
@@ -390,11 +449,18 @@ namespace R.Infrastructure.Migrations
             modelBuilder.Entity("R.Domain.Entities.Client", b =>
                 {
                     b.Navigation("Contracts");
+
+                    b.Navigation("Ratings");
                 });
 
             modelBuilder.Entity("R.Domain.Entities.Owner", b =>
                 {
                     b.Navigation("Contracts");
+                });
+
+            modelBuilder.Entity("R.Domain.Entities.Property", b =>
+                {
+                    b.Navigation("Ratings");
                 });
 
             modelBuilder.Entity("R.Domain.Entities.Role", b =>

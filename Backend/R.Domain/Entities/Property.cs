@@ -24,5 +24,7 @@ namespace R.Domain.Entities
         // Navigation property
         [ForeignKey("OwnerId")]
         public Owner Owner { get; set; }
+
+        public ICollection<Rating> Ratings { get; set; }
     }
 }
