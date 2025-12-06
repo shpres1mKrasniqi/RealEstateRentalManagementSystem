@@ -4,8 +4,9 @@ import { getAllOwners } from '../api/ownerApi';
 import { createApplication } from '../api/applicationApi';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-
+import { useNavigate } from "react-router-dom";
 const ClientProperties = () => {
+      const navigate = useNavigate(); 
     const [properties, setProperties] = useState([]);
     const [owners, setOwners] = useState([]);
     const [filters, setFilters] = useState({
@@ -161,6 +162,16 @@ const ClientProperties = () => {
                                 <p className="text-sm text-gray-500 mt-4">
                                     Listed by: {property.owner?.company || 'Unknown'}
                                 </p>
+
+                                <button
+                                    onClick={(e) => {
+                                        e.stopPropagation(); // mos e trigger modalin
+                                        navigate(`/property/${property.id}`);
+                                    }}
+                                    className="mt-3 w-full bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition-colors"
+                                >
+                                    Rate this Property
+                                </button>
                             </div>
                         </div>
                     ))}

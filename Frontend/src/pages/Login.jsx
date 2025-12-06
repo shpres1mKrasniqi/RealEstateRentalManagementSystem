@@ -42,7 +42,7 @@ export default function Login() {
           navigate("/Dashboard");
           break;
         case "Client":
-          navigate("/properties");
+          navigate("/ClientDashboard");
           break;
         case "Owner":
           navigate("/Dashboard");

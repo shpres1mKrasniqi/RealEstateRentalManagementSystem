@@ -1,0 +1,58 @@
+import React from "react";
+import { Link, Outlet } from "react-router-dom";
+
+const ClientDashboard = () => {
+  return (
+    <div className="flex min-h-screen">
+    
+      <aside className="w-64 bg-gray-800 text-white p-5">
+        <h2 className="text-xl font-bold mb-6">Client Dashboard</h2>
+        <nav className="flex flex-col space-y-3">
+          <Link
+            to="/dashboard"
+            className="hover:bg-gray-700 px-3 py-2 rounded"
+          >
+            Dashboard Home
+          </Link>
+          <Link
+            to="properties"
+            className="hover:bg-gray-700 px-3 py-2 rounded"
+          >
+            Browse Properties
+          </Link>
+          <Link
+            to="my-applications"
+            className="hover:bg-gray-700 px-3 py-2 rounded"
+          >
+            My Applications
+          </Link>
+          <Link
+            to="ClientContracts"
+            className="hover:bg-gray-700 px-3 py-2 rounded"
+          >
+            My Contracts
+          </Link>
+          <Link
+            to="/register-owner"
+            className="hover:bg-gray-700 px-3 py-2 rounded"
+          >
+            Register as Owner
+          </Link>
+          <Link
+            to="/register-client"
+            className="hover:bg-gray-700 px-3 py-2 rounded"
+          >
+            Register as Client
+          </Link>
+        </nav>
+      </aside>
+
+ 
+      <main className="flex-1 bg-gray-100 p-6">
+        <Outlet />
+      </main>
+    </div>
+  );
+};
+
+export default ClientDashboard;

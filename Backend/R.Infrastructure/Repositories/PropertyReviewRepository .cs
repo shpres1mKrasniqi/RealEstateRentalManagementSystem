@@ -29,34 +29,45 @@ namespace R.Infrastructure.Repositories
         public async Task<IEnumerable<Rating>> GetRatingsByPropertyIdAsync(int propertyId)
         {
             return await _context.Ratings
-                                .Where(r => r.PropertyId == propertyId)
-                                .Include(r => r.Client)
-                                .OrderByDescending(r => r.CreatedAt)
-                .ToListAsync();
+    .Where(r => r.PropertyId == propertyId)
+    .Include(r => r.Client)
+        .ThenInclude(c => c.User)   
+    .Include(r => r.Property)
+    .OrderByDescending(r => r.CreatedAt)
+    .ToListAsync();
+
         }
 
         public async Task<IEnumerable<Rating>> GetRatingsByClientIdAsync(int clientId)
         {
             return await _context.Ratings
-                                .Where(r => r.ClientId == clientId)
-                                .Include(r => r.Property)
-                                .OrderByDescending(r => r.CreatedAt)
-                .ToListAsync();
+    .Where(r => r.ClientId == clientId)
+    .Include(r => r.Property)
+    .Include(r => r.Client)
+        .ThenInclude(c => c.User)  
+    .OrderByDescending(r => r.CreatedAt)
+    .ToListAsync();
+
         }
 
         public async Task<Rating?> GetRatingByIdAsync(int id)
         {
             return await _context.Ratings
-                .Include(r => r.Property)
-                .Include(r => r.Client)
-                .FirstOrDefaultAsync(r => r.Id == id);
+    .Include(r => r.Property)
+    .Include(r => r.Client)
+        .ThenInclude(c => c.User) 
+    .FirstOrDefaultAsync(r => r.Id == id);
+
         }
         public async Task<Rating> GetRatingByPropertyAndClientAsync(int propertyId, int clientId)
         {
             return await _context.Ratings
-                .FirstOrDefaultAsync(r => r.PropertyId == propertyId && r.ClientId == clientId);
+        .Include(r => r.Client)
+            .ThenInclude(c => c.User)
+        .Include(r => r.Property)
+        .FirstOrDefaultAsync(r => r.PropertyId == propertyId && r.ClientId == clientId);
         }
-
+        
         public async Task UpdateRating(Rating rating)
         {
             _context.Ratings.Update(rating);

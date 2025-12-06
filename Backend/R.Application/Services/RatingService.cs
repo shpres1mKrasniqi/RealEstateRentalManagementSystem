@@ -44,7 +44,9 @@ namespace R.Application.Services
             };
 
             var createdRating = await _reviewRepository.CreateRatingAsync(rating);
-            return MapToDto(createdRating);
+
+            var fullRating = await _reviewRepository.GetRatingByIdAsync(createdRating.Id);
+            return MapToDto(fullRating);
         }
 
 
