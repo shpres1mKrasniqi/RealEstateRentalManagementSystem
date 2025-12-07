@@ -20,7 +20,8 @@ namespace R.Infrastructure.ApDbContext
         public DbSet<Application> Applications { get; set; }
 
         public DbSet<Rating> Ratings { get; set; }
-        public DbSet<Contract> Contracts { get; set; }  
+        public DbSet<Contract> Contracts { get; set; }
+        public DbSet<Payment> Payments { get; set; }  
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -96,7 +97,15 @@ namespace R.Infrastructure.ApDbContext
                 .HasOne(r => r.Client)
                 .WithMany(c => c.Ratings)
                 .HasForeignKey(r => r.ClientId)
+                .HasForeignKey(r => r.ClientId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Payment>()
+                .HasOne(p => p.Contract)
+                .WithMany()
+                .HasForeignKey(p => p.ContractId)
+                .OnDelete(DeleteBehavior.Cascade);
+
 
         }
     }
