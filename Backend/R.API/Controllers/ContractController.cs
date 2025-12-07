@@ -74,15 +74,30 @@ namespace R.API.Controllers
 
             var apps = await _applicationRepository.GetAcceptedByOwnerId(owner.OwnerId);
 
-       
-            var dtoList = apps.Select(a => new OwnerApplicationDto
+
+            var dtoList = apps.Select(a => new
             {
-                Id = a.Id,
-                PropertyTitle = a.Property?.Title ?? "",
-                ClientName = a.Client?.User?.Name ?? "",
-                ApplicationDate = a.ApplicationDate,
-                Status = a.Status.ToString()
+                id = a.Id,
+                applicationDate = a.ApplicationDate,
+                status = a.Status.ToString(),
+                property = new
+                {
+                    id = a.Property.Id,
+                    title = a.Property.Title,
+                    address = a.Property.Address,
+                    price = a.Property.Price
+                },
+                client = new
+                {
+                    id = a.Client.ClientId,
+                    user = new
+                    {
+                        name = a.Client.User.Name,
+                        email = a.Client.User.Email
+                    }
+                }
             }).ToList();
+
 
             return Ok(dtoList);
         }
