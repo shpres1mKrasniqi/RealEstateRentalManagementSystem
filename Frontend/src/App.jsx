@@ -13,6 +13,8 @@ const ContractView = lazy(() => import("./pages/ContractView"));
 const ClientContracts = lazy(() => import("./pages/ClientContracts"));
 const CreateContract = lazy(() => import("./pages/CreateContract"));
 const PropertyRatingSystem = lazy(() => import("./pages/PropertyRatingSystem"));
+const OwnerPayments = lazy(() => import("./pages/OwnerPayments"));
+const ClientPayments = lazy(() => import("./pages/ClientPayments"));
 
 import { useParams } from "react-router-dom";
 
@@ -31,10 +33,11 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
 
           <Route path="/ClientDashboard" element={<ClientDashboard />}>
-            
+
             <Route path="properties" element={<ClientProperties />} />
             <Route path="my-applications" element={<MyApplications />} />
             <Route path="ClientContracts" element={<ClientContracts />} />
+            <Route path="payments" element={<ClientPayments />} />
           </Route>
 
           <Route path="/register-owner" element={<RegisterOwner />} />
@@ -45,6 +48,7 @@ function App() {
           <Route path="/CreateContract" element={<CreateContract />} />
           <Route path="/ContractView" element={<ContractView />} />
           <Route path="/owner-applications" element={<OwnerApplications />} />
+          <Route path="/owner-payments" element={<OwnerPayments />} />
         </Routes>
       </Suspense>
     </BrowserRouter>
