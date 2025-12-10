@@ -142,5 +142,17 @@ namespace R.Application.Services
 
             return (newAccessToken, newRefreshToken, storedToken.User);
         }
+
+        public async Task LogoutAsync(string refreshToken)
+        {
+            var storedToken = await _refreshRepo.GetByTokenAsync(refreshToken);
+
+            if (storedToken != null)
+            {
+                storedToken.IsRevoked = true;
+                await _refreshRepo.UpdateAsync(storedToken);
+            }
+        }
+
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using R.Application.DTOs;
 using R.Application.Services;
 using R.Domain.Entities;
@@ -151,5 +152,31 @@ namespace R.API.Controllers
 
             Response.Cookies.Append("role", user.Role?.Name ?? "User", cookieOptions);
         }
+
+        [HttpPost("logout")]
+        public async Task<IActionResult> Logout()
+        {
+            var refreshToken = Request.Cookies["refreshToken"];
+            await _authService.LogoutAsync(refreshToken);
+
+           
+            Response.Cookies.Delete("accessToken");
+            Response.Cookies.Delete("refreshToken");
+            Response.Cookies.Delete("role");
+
+            return Ok(new { message = "Logged out successfully" });
+        }
+
+
+        [HttpGet("check")]
+        public IActionResult CheckAuth()
+        {
+            var access = Request.Cookies["accessToken"];
+            if (string.IsNullOrEmpty(access))
+                return Unauthorized();
+
+            return Ok(new { message = "Authenticated" });
+        }
+
     }
 }

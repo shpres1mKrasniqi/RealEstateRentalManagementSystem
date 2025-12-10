@@ -1,6 +1,24 @@
 import React from "react";
 import { Link, Outlet } from "react-router-dom";
 
+
+const handleLogout = async () => {
+  try {
+    await fetch("https://localhost:7145/api/auth/logout", {
+      method: "POST",
+      credentials: "include" 
+    });
+
+
+    
+    window.location.href = "/";
+
+  } catch (error) {
+    console.error("Logout error:", error);
+  }
+};
+
+
 const ClientDashboard = () => {
   return (
     <div className="flex min-h-screen">
@@ -50,6 +68,13 @@ const ClientDashboard = () => {
           >
             Register as Client
           </Link>
+          <button
+  onClick={handleLogout}
+  className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+>
+  Logout
+</button>
+
         </nav>
       </aside>
 

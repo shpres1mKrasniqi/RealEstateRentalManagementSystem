@@ -17,5 +17,7 @@ namespace R.Application.Services
 
         Task<(string accessToken, RefreshToken refreshToken, User user)> LoginAsync(LoginDto dto);
         Task<(string accessToken, RefreshToken refreshToken, User user)> RefreshTokenAsync(string token);
+
+        Task LogoutAsync(string refreshToken);
     }
 }

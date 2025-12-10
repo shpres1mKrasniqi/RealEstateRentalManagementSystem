@@ -6,6 +6,22 @@ import OwnerApplications from './OwnerApplications';
 import ClientContracts from './ClientContracts';
 import OwnerPayments from './OwnerPayments';
 
+const handleLogout = async () => {
+  try {
+    await fetch("https://localhost:7145/api/auth/logout", {
+      method: "POST",
+      credentials: "include" 
+    });
+
+
+    
+    window.location.href = "/";
+
+  } catch (error) {
+    console.error("Logout error:", error);
+  }
+};
+
 const Sidebar = ({ isOpen, toggleSidebar, activeItem, setActiveItem }) => {
   return (
     <>
@@ -40,6 +56,13 @@ const Sidebar = ({ isOpen, toggleSidebar, activeItem, setActiveItem }) => {
           {/* <NavItem icon="📋" text="Aplikimet e mija" active={activeItem === 'Aplikimet e mija'} onClick={() => setActiveItem('Aplikimet e mija')} /> */}
           <NavItem icon="📋" text="Kontratat e Klientit" active={activeItem === 'Kontratat e Klientit'} onClick={() => setActiveItem('Kontratat e Klientit')} />
           <NavItem icon="💸" text="Payments" active={activeItem === 'Payments'} onClick={() => setActiveItem('Payments')} />
+            <button
+  onClick={handleLogout}
+  className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+>
+  Logout
+</button>
+
         </nav>
 
         <div className="p-4 border-t border-blue-700">
