@@ -40,10 +40,11 @@ namespace R.Infrastructure.ApDbContext
                 .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<User>()
-                .HasOne(u => u.Role)
-                .WithMany(r => r.Users)
-                .HasForeignKey(r => r.RoleId)
-                .OnDelete(DeleteBehavior.Cascade);
+     .HasOne(u => u.Role)
+     .WithMany(r => r.Users)
+     .HasForeignKey(u => u.RoleId)
+     .OnDelete(DeleteBehavior.Restrict);
+
 
             modelBuilder.Entity<Owner>()
                 .HasOne(o => o.User)
@@ -59,9 +60,9 @@ namespace R.Infrastructure.ApDbContext
 
             modelBuilder.Entity<Application>()
                 .HasOne(a => a.Property)
-                .WithMany() // Assuming Property doesn't have a collection of Applications yet, or we don't need to navigate that way explicitly
+                .WithMany()
                 .HasForeignKey(a => a.PropertyId)
-                .OnDelete(DeleteBehavior.Cascade); // If property is deleted, applications are deleted
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<Application>()
                 .HasOne(a => a.Client)

@@ -1,12 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Identity.Client;
 using R.Domain.Entities;
 using R.Domain.Infra.Interfaces;
 using R.Infrastructure.ApDbContext;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace R.Infrastructure.Repositories
 {
     public class PropertyReviewRepository : IPropertyReviewRepository

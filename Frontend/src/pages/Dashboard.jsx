@@ -174,6 +174,9 @@ const Dashboard = () => {
   const [activeItem, setActiveItem] = useState('Dashboard');
   const [isAddPropertyOpen, setIsAddPropertyOpen] = useState(false);
   const [properties, setProperties] = useState([]);
+  const [applications, setApplications] = useState([]);
+  const [acceptedApps, setAcceptedApps] = useState([]);
+  const [contracts, setContracts]= useState([]);
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
 
@@ -188,9 +191,54 @@ const Dashboard = () => {
       console.error("Error fetching properties:", err);
     }
   };
-
   useEffect(() => {
     fetchProperties();
+  }, []);
+
+  const fetchApplications = async () => {
+    try {
+
+      const res = await authFetch(`/application/owner`);
+      if (!res.ok) throw new Error('Failed to fetch Applications');
+      const data = await res.json();
+      setApplications(data);
+    } catch (err) {
+      console.error("Error fetching Applications:", err);
+    }
+  };
+  useEffect(() => {
+    fetchApplications();
+  }, []);
+
+  const fetchAcceptedApps = async () => {
+    try {
+
+      const res = await authFetch(`/contract/owner/accepted-applications`);
+      if (!res.ok) throw new Error('Failed to fetch Accepted Applications');
+      const data = await res.json();
+      setAcceptedApps(data);
+    } catch (err) {
+      console.error("Error fetching Accepted Applications:", err);
+    }
+  };
+  useEffect(() => {
+    fetchAcceptedApps();
+  }, []);
+
+
+  const fetchContr = async () => {
+    try {
+
+      const res = await authFetch(`/contract/my-contracts`);
+      if (!res.ok) throw new Error('Failed to fetch Contracts');
+      const data = await res.json();
+      setContracts(data);
+    } catch (err) {
+      console.error("Error fetching Contracts:", err);
+    }
+  };
+  useEffect(() => {
+    fetchContr();
   }, []);
 
   const handleAddPropertySubmit = async (propertyData) => {
@@ -240,22 +288,22 @@ const Dashboard = () => {
                   color="bg-blue-100 text-blue-600"
                 />
                 <StatCard
-                  title="Revenue"
-                  value="$45.2K"
+                  title="Applications"
+                  value={applications.length}
                   change={8.2}
                   icon="💰"
                   color="bg-green-100 text-green-600"
                 />
                 <StatCard
-                  title="Orders"
-                  value="1,254"
+                  title="Accepted Applications"
+                  value={acceptedApps.length}
                   change={-2.1}
                   icon="📦"
                   color="bg-purple-100 text-purple-600"
                 />
                 <StatCard
-                  title="Conversion"
-                  value="4.8%"
+                  title="Total Reviews"
+                  value={contracts.length}
                   change={3.7}
                   icon="📈"
                   color="bg-orange-100 text-orange-600"

@@ -2,10 +2,6 @@
 using R.Domain.Entities;
 using R.Domain.Infra.Interfaces;
 using R.Infrastructure.ApDbContext;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Text;
 
 namespace R.Infrastructure.Repositories
 {

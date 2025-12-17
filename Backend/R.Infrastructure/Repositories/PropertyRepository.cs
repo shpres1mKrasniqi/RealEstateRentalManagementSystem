@@ -2,11 +2,6 @@ using Microsoft.EntityFrameworkCore;
 using R.Domain.Entities;
 using R.Domain.Infra.Interfaces;
 using R.Infrastructure.ApDbContext;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace R.Infrastructure.Repositories
 {

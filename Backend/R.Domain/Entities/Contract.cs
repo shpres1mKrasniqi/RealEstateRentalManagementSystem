@@ -35,6 +35,8 @@ namespace R.Domain.Entities
         public string ClientSignature { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;  
 
+        public ICollection<Payment> Payments { get; set; }
+
 
     }
 }
