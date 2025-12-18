@@ -62,7 +62,7 @@ namespace R.Infrastructure.ApDbContext
                 .HasOne(a => a.Property)
                 .WithMany()
                 .HasForeignKey(a => a.PropertyId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Application>()
                 .HasOne(a => a.Client)
@@ -92,7 +92,7 @@ namespace R.Infrastructure.ApDbContext
     .HasOne(r => r.Property)
     .WithMany(p => p.Ratings)
     .HasForeignKey(r => r.PropertyId)
-    .OnDelete(DeleteBehavior.Restrict);
+    .OnDelete(DeleteBehavior.SetNull);
 
             modelBuilder.Entity<Rating>()
                 .HasOne(r => r.Client)
