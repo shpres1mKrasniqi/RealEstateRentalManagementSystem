@@ -30,15 +30,25 @@ export const payPayment = async (paymentId) => {
     const response = await authFetch(`/Payment/${paymentId}/pay`, {
         method: 'PUT',
     });
+    if (!response || !response.ok) {
+        throw new Error('Failed to process payment');
+    }
     return response.json();
 };
 
 export const getPaymentsByContract = async (contractId) => {
     const response = await authFetch(`/Payment/contract/${contractId}`);
+    if (!response || !response.ok) {
+        throw new Error('Failed to fetch payments');
+    }
     return response.json();
 };
 
 export const getPendingPaymentsForClient = async () => {
     const response = await authFetch(`/Payment/pending/client`);
+    if (!response || !response.ok) {
+        throw new Error('Failed to fetch pending payments');
+    }
     return response.json();
 };
+

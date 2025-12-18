@@ -4,6 +4,7 @@ import { getPendingPaymentsForClient, payPayment } from '../api/paymentApi';
 const ClientPayments = () => {
     const [payments, setPayments] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         fetchPayments();
@@ -11,10 +12,13 @@ const ClientPayments = () => {
 
     const fetchPayments = async () => {
         try {
+            setError(null);
             const data = await getPendingPaymentsForClient();
-            setPayments(data);
+            setPayments(data || []);
         } catch (error) {
             console.error("Error fetching payments:", error);
+            setError("Failed to load payments. Please try again later.");
+            setPayments([]);
         } finally {
             setLoading(false);
         }
@@ -32,7 +36,21 @@ const ClientPayments = () => {
         }
     };
 
-    if (loading) return <div>Loading...</div>;
+    if (loading) return <div className="p-6 text-center text-gray-600">Loading payments...</div>;
+
+    if (error) return (
+        <div className="p-6">
+            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+                <p>{error}</p>
+                <button
+                    onClick={fetchPayments}
+                    className="mt-2 text-sm underline hover:no-underline"
+                >
+                    Try again
+                </button>
+            </div>
+        </div>
+    );
 
     return (
         <div className="p-6">

@@ -94,7 +94,7 @@ const ClientProperties = () => {
              
                 <div className="flex justify-between items-center mb-8">
                     <h1 className="text-3xl font-bold text-gray-900">Available Properties</h1>
-                    <button
+                    {/* <button
                         onClick={() => window.location.href = '/my-applications'}
                         className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-md flex items-center gap-2"
                     >
@@ -102,7 +102,7 @@ const ClientProperties = () => {
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                         </svg>
                         My Applications
-                    </button>
+                    </button> */}
                 </div>
 
                

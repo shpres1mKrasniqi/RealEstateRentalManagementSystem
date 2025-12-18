@@ -31,52 +31,51 @@ function App() {
 
         <Routes>
 
-  
+          {/* Public Routes */}
           <Route path="/" element={<Login />} />
           <Route path="/register-owner" element={<RegisterOwner />} />
           <Route path="/register-client" element={<RegisterClient />} />
 
+          {/* Owner/Admin Dashboard */}
           <Route
             path="/dashboard"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={["Owner", "Admin"]}>
                 <Dashboard />
               </ProtectedRoute>
             }
           />
 
-
-
+          {/* Client Dashboard and nested routes */}
           <Route
             path="/ClientDashboard"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={["Client"]}>
                 <ClientDashboard />
               </ProtectedRoute>
             }
           >
-    
             <Route path="properties" element={<ClientProperties />} />
             <Route path="my-applications" element={<MyApplications />} />
             <Route path="ClientContracts" element={<ClientContracts />} />
             <Route path="payments" element={<ClientPayments />} />
           </Route>
 
-
+          {/* Property Rating - accessible by all authenticated users */}
           <Route
             path="/property/:id"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={["Client", "Owner", "Admin"]}>
                 <PropertyRatingSystemWrapper />
               </ProtectedRoute>
             }
           />
 
-
+          {/* Owner-only routes */}
           <Route
             path="/CreateContract"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={["Owner", "Admin"]}>
                 <CreateContract />
               </ProtectedRoute>
             }
@@ -85,17 +84,16 @@ function App() {
           <Route
             path="/ContractView"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={["Owner", "Admin"]}>
                 <ContractView />
               </ProtectedRoute>
             }
           />
 
-   
           <Route
             path="/owner-applications"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={["Owner", "Admin"]}>
                 <OwnerApplications />
               </ProtectedRoute>
             }
@@ -104,7 +102,7 @@ function App() {
           <Route
             path="/owner-payments"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRoles={["Owner", "Admin"]}>
                 <OwnerPayments />
               </ProtectedRoute>
             }
@@ -118,3 +116,4 @@ function App() {
 }
 
 export default App;
+

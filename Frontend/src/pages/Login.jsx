@@ -126,7 +126,7 @@ export default function Login() {
             </div>
 
             <div className="flex items-center justify-between">
-              <div className="flex items-center">
+              {/* <div className="flex items-center">
                 <input
                   id="remember-me"
                   name="remember-me"
@@ -136,13 +136,13 @@ export default function Login() {
                 <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-900">
                   Mbaj mend mua
                 </label>
-              </div>
+              </div> */}
 
-              <div className="text-sm">
+              {/* <div className="text-sm">
                 <a href="#" className="font-medium text-blue-600 hover:text-blue-500 transition-colors duration-200">
                   Harruat fjalëkalimin?
                 </a>
-              </div>
+              </div> */}
             </div>
 
             <div>

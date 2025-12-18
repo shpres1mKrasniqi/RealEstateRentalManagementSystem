@@ -363,7 +363,7 @@ namespace R.Infrastructure.Migrations
                     b.HasOne("R.Domain.Entities.Property", "Property")
                         .WithMany()
                         .HasForeignKey("PropertyId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Client");
@@ -423,7 +423,7 @@ namespace R.Infrastructure.Migrations
             modelBuilder.Entity("R.Domain.Entities.Payment", b =>
                 {
                     b.HasOne("R.Domain.Entities.Contract", "Contract")
-                        .WithMany()
+                        .WithMany("Payments")
                         .HasForeignKey("ContractId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -447,7 +447,7 @@ namespace R.Infrastructure.Migrations
                     b.HasOne("R.Domain.Entities.Client", "Client")
                         .WithMany("Ratings")
                         .HasForeignKey("ClientId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("R.Domain.Entities.Property", "Property")
@@ -477,7 +477,7 @@ namespace R.Infrastructure.Migrations
                     b.HasOne("R.Domain.Entities.Role", "Role")
                         .WithMany("Users")
                         .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Role");
@@ -493,6 +493,11 @@ namespace R.Infrastructure.Migrations
                     b.Navigation("Contracts");
 
                     b.Navigation("Ratings");
+                });
+
+            modelBuilder.Entity("R.Domain.Entities.Contract", b =>
+                {
+                    b.Navigation("Payments");
                 });
 
             modelBuilder.Entity("R.Domain.Entities.Owner", b =>
