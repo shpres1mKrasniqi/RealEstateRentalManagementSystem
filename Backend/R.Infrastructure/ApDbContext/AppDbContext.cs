@@ -99,7 +99,7 @@ namespace R.Infrastructure.ApDbContext
                 .WithMany(c => c.Ratings)
                 .HasForeignKey(r => r.ClientId)
                 .HasForeignKey(r => r.ClientId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<Payment>()
                 .HasOne(p => p.Contract)
