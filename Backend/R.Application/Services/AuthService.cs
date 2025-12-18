@@ -1,8 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using R.Application.DTOs;
 using R.Domain.Entities;
 using R.Domain.Infra.Interfaces;
 using R.Infrastructure.ApDbContext;
+using System.Security.Claims;
 
 namespace R.Application.Services
 {
@@ -152,6 +154,20 @@ namespace R.Application.Services
                 storedToken.IsRevoked = true;
                 await _refreshRepo.UpdateAsync(storedToken);
             }
+        }
+
+        public async Task<User> GetCurrentUserAsync(HttpContext httpContext)
+        {
+            var userIdClaim = httpContext.User.FindFirst(ClaimTypes.NameIdentifier);
+            if (userIdClaim == null)
+                throw new Exception("User not authenticated");
+
+            var userId = int.Parse(userIdClaim.Value);
+            var user = await _context.Users
+                .Include(u => u.Role)
+                .FirstOrDefaultAsync(u => u.Id == userId);
+
+            return user;
         }
 
     }

@@ -1,4 +1,5 @@
-﻿using R.Application.DTOs;
+﻿using Microsoft.AspNetCore.Http;
+using R.Application.DTOs;
 using R.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -19,5 +20,6 @@ namespace R.Application.Services
         Task<(string accessToken, RefreshToken refreshToken, User user)> RefreshTokenAsync(string token);
 
         Task LogoutAsync(string refreshToken);
+        Task<User> GetCurrentUserAsync(HttpContext httpContext);
     }
 }

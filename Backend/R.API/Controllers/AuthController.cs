@@ -178,5 +178,28 @@ namespace R.API.Controllers
             return Ok(new { message = "Authenticated" });
         }
 
+        [HttpGet("me")]
+        public async Task<IActionResult> GetCurrentUser()
+        {
+            try
+            {
+                var user = await _authService.GetCurrentUserAsync(HttpContext);
+                if (user == null)
+                    return Unauthorized(new { error = "User not found" });
+
+                return Ok(new
+                {
+                    id = user.Id,
+                    name = user.Name,
+                    email = user.Email,
+                    role = user.Role?.Name
+                });
+            }
+            catch (Exception ex)
+            {
+                return Unauthorized(new { error = ex.Message });
+            }
+        }
+
     }
 }
