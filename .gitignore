@@ -92,3 +92,8 @@ Backend/R.API/wwwroot/images/792afdcd-8d32-4b20-bc79-9c21bf1f9984_pexels-binyami
 Backend/R.API/wwwroot/images/e2619482-e4c5-4690-beb5-c6ce1300951c_1.jpg
 Backend/R.API/wwwroot/images/f17ed256-4a1f-4479-9b71-8f6becbd12e1_1.jpg
 Backend/R.API/wwwroot/images/25d7a6e9-2f15-488d-84a9-fe472cd4b62d_Shtepi2.jpg
+
+# Injoro të gjitha fotot brenda folderit issues
+**/wwwroot/images/issues/*
+# Por mos e injoro skedarin .gitkeep (nëse dëshiron ta mbash folderin zbrazët në git)
+!**/wwwroot/images/issues/.gitkeep

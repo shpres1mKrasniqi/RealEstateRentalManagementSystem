@@ -7,7 +7,9 @@ const RatingForm = ({ propertyId, existingRating, onRatingSaved }) => {
   const [score, setScore] = useState(existingRating?.score || 5);
   const [comment, setComment] = useState(existingRating?.comment || "");
   const [loading, setLoading] = useState(false);
-  const [characterCount, setCharacterCount] = useState(existingRating?.comment?.length || 0);
+  const [characterCount, setCharacterCount] = useState(
+    existingRating?.comment?.length || 0,
+  );
 
   const handleCommentChange = (e) => {
     const value = e.target.value;
@@ -18,26 +20,30 @@ const RatingForm = ({ propertyId, existingRating, onRatingSaved }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!comment.trim() || loading) return;
-    
+
     setLoading(true);
 
     try {
-      const url = existingRating 
-        ? `/PropertyReview/${existingRating.id}` 
+      const url = existingRating
+        ? `/PropertyReview/${existingRating.id}`
         : "/PropertyReview";
 
       const method = existingRating ? "PUT" : "POST";
 
-      const body = existingRating 
+      const body = existingRating
         ? JSON.stringify({ rating: score, comment: comment.trim() })
-        : JSON.stringify({ propertyId, rating: score, comment: comment.trim() });
+        : JSON.stringify({
+            propertyId,
+            rating: score,
+            comment: comment.trim(),
+          });
 
       const response = await authFetch(url, { method, body });
       if (!response.ok) throw new Error("Something went wrong");
 
       const data = await response.json();
       onRatingSaved(data);
-    
+
       if (!existingRating) {
         setScore(5);
         setComment("");
@@ -52,12 +58,18 @@ const RatingForm = ({ propertyId, existingRating, onRatingSaved }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-gray-200 p-5 md:p-6 shadow-sm">
-
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white rounded-xl border border-gray-200 p-5 md:p-6 shadow-sm"
+    >
       <div className="flex items-center gap-3 mb-6">
-        <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-          existingRating ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-gradient-to-br from-green-50 to-emerald-100'
-        }`}>
+        <div
+          className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+            existingRating
+              ? "bg-gradient-to-br from-blue-50 to-blue-100"
+              : "bg-gradient-to-br from-green-50 to-emerald-100"
+          }`}
+        >
           {existingRating ? (
             <Edit2 className="w-5 h-5 text-blue-600" />
           ) : (
@@ -73,7 +85,6 @@ const RatingForm = ({ propertyId, existingRating, onRatingSaved }) => {
           </p>
         </div>
       </div>
-
 
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-900 mb-3">
@@ -91,7 +102,9 @@ const RatingForm = ({ propertyId, existingRating, onRatingSaved }) => {
             <span className="font-medium">{score}</span>
             <span className="text-gray-500">out of 5</span>
             {score === 5 && (
-              <span className="text-green-600 font-medium ml-2">⭐ Excellent</span>
+              <span className="text-green-600 font-medium ml-2">
+                ⭐ Excellent
+              </span>
             )}
           </div>
         </div>
@@ -103,6 +116,7 @@ const RatingForm = ({ propertyId, existingRating, onRatingSaved }) => {
         </label>
         <div className="relative">
           <textarea
+            data-cy="your-review"
             value={comment}
             onChange={handleCommentChange}
             className="w-full min-h-[120px] p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors resize-none"
@@ -114,7 +128,9 @@ const RatingForm = ({ propertyId, existingRating, onRatingSaved }) => {
             <div className="text-xs text-gray-500">
               Share specific details about your stay
             </div>
-            <div className={`text-xs ${characterCount >= 450 ? 'text-amber-600' : 'text-gray-500'}`}>
+            <div
+              className={`text-xs ${characterCount >= 450 ? "text-amber-600" : "text-gray-500"}`}
+            >
               {characterCount}/500 characters
             </div>
           </div>
@@ -122,17 +138,19 @@ const RatingForm = ({ propertyId, existingRating, onRatingSaved }) => {
       </div>
 
       <div className="pt-4 border-t border-gray-100">
-        <button 
-          type="submit" 
+        <button
+          data-cy="submit-review"
+          type="submit"
           disabled={loading || !comment.trim()}
           className={`
             w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-medium
             transition-all duration-200
-            ${loading || !comment.trim()
-              ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-              : existingRating
-                ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-sm hover:shadow'
-                : 'bg-gradient-to-r from-green-600 to-emerald-700 hover:from-green-700 hover:to-emerald-800 text-white shadow-sm hover:shadow'
+            ${
+              loading || !comment.trim()
+                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                : existingRating
+                  ? "bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-sm hover:shadow"
+                  : "bg-gradient-to-r from-green-600 to-emerald-700 hover:from-green-700 hover:to-emerald-800 text-white shadow-sm hover:shadow"
             }
           `}
         >
@@ -148,7 +166,7 @@ const RatingForm = ({ propertyId, existingRating, onRatingSaved }) => {
             </>
           )}
         </button>
-        
+
         {!comment.trim() && (
           <p className="text-center text-sm text-gray-500 mt-2">
             Please write a review before submitting
@@ -156,7 +174,6 @@ const RatingForm = ({ propertyId, existingRating, onRatingSaved }) => {
         )}
       </div>
 
-   
       <div className="mt-6 p-4 bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg border border-gray-200">
         <h5 className="text-sm font-medium text-gray-900 mb-2 flex items-center gap-2">
           <Star className="w-4 h-4 text-amber-500" />
@@ -169,7 +186,9 @@ const RatingForm = ({ propertyId, existingRating, onRatingSaved }) => {
           </li>
           <li className="flex items-start gap-2">
             <span className="text-gray-400">•</span>
-            <span>Mention the property's location, amenities, and cleanliness</span>
+            <span>
+              Mention the property's location, amenities, and cleanliness
+            </span>
           </li>
           <li className="flex items-start gap-2">
             <span className="text-gray-400">•</span>
