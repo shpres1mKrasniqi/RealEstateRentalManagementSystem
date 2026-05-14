@@ -1,8 +1,5 @@
-name: CI/CD Pipeline
+name: CI – Backend 
 
-# ──────────────────────────────────────────────
-# TRIGGER: runs on every push or PR to main
-# ──────────────────────────────────────────────
 on:
   push:
     branches: [ main ]
@@ -10,97 +7,37 @@ on:
     branches: [ main ]
 
 jobs:
-
-  # ════════════════════════════════════════════
-  # JOB 1 — BACKEND  (.NET / ASP.NET Core)
-  # ════════════════════════════════════════════
   backend:
-    name: Backend – Build & Test (.NET)
+    name: Build & Test (.NET)
     runs-on: ubuntu-latest
 
     steps:
-
-      # 1. Check out the repository code
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Install the .NET SDK (change version to match your project)
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'   
+          dotnet-version: '10.0.x'
 
-      # 3. Restore NuGet packages
       - name: Restore dependencies
         run: dotnet restore
-        working-directory: ./Backend   # ← adjust path to your backend folder
+        working-directory: ./Backend
 
-      # 4. Build the backend in Release mode
-      - name: Build backend
+      - name: Build
         run: dotnet build --no-restore --configuration Release
         working-directory: ./Backend
 
-      # 5. Run tests and output a .trx report file
-      - name: Run backend tests
+      - name: Run tests & generate report
         run: |
-          dotnet test --no-build \
-            --configuration Release \
+          dotnet test --no-build --configuration Release \
             --logger "trx;LogFileName=test-results.trx" \
             --results-directory ./TestResults
         working-directory: ./Backend
 
-      # 6. Upload the .trx report so it appears under
-      #    Actions → your workflow run → Artifacts
-      - name: Upload backend test report
-        if: always()   # upload even when tests fail
+      - name: Upload test report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: backend-test-report
           path: ./Backend/TestResults/test-results.trx
-
-  # ════════════════════════════════════════════
-  # JOB 2 — FRONTEND  (React + Vite)
-  # ════════════════════════════════════════════
-  frontend:
-    name: Frontend – Build & Test (React/Vite)
-    runs-on: ubuntu-latest
-
-    steps:
-
-      # 1. Check out the repository code
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      # 2. Install Node.js (match your local version)
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '24.x'       # ← change to 18.x if needed
-          cache: 'npm'
-          cache-dependency-path: ./Frontend/package-lock.json
-
-      # 3. Install npm packages
-      - name: Install dependencies
-        run: npm install
-        working-directory: ./Frontend  # ← adjust path to your frontend folder
-
-      # 4. Build the production bundle (catches compile errors)
-      - name: Build frontend
-        run: npm run build
-        working-directory: ./Frontend
-
-      # 5. Run unit tests with Vitest / Jest
-      #    The -- --reporter=verbose flag prints detailed output in the log
-      - name: Run frontend tests
-        run: npm test -- --reporter=verbose --reporter=junit --outputFile=test-results.xml
-        working-directory: ./Frontend
-        env:
-          CI: true   # tells test runners to exit after one run (no watch mode)
-
-      # 6. Upload the XML test report as an artifact
-      - name: Upload frontend test report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: frontend-test-report
-          path: ./Frontend/test-results.xml
