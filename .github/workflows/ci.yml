@@ -1,5 +1,11 @@
 name: CI – Backend 
 
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+  actions: read
+
 on:
   push:
     branches: [ main ]
