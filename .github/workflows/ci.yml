@@ -28,16 +28,27 @@ jobs:
         run: dotnet build --no-restore --configuration Release
         working-directory: ./Backend
 
-      - name: Run tests & generate report
+      - name: Run tests with coverage
         run: |
           dotnet test --no-build --configuration Release \
+            --collect:"XPlat Code Coverage" \
             --logger "trx;LogFileName=test-results.trx" \
             --results-directory ./TestResults
         working-directory: ./Backend
 
-      - name: Upload test report
+     
+      - name: Test Report Visualizer
+        uses: dorny/test-reporter@v1
+        if: always() # Ekzekutohet edhe nëse testet dështojnë
+        with:
+          name: .NET Tests Report
+          path: Backend/TestResults/*.trx
+          reporter: dotnet-trx
+
+      
+      - name: Upload test report & coverage
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: backend-test-report
-          path: ./Backend/TestResults/**/*.trx
+          path: Backend/TestResults/

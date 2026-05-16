@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.0.11205.157 d18.0
+VisualStudioVersion = 18.0.11205.157
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "R.Domain", "R.Domain\R.Domain.csproj", "{B2906AA4-998E-4E2D-9962-0AA44DF491E2}"
 EndProject
@@ -10,6 +10,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "R.Application", "R.Application\R.Application.csproj", "{776F0AD3-AC25-4071-954C-1CCC7759F03B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "R.API", "R.API\R.API.csproj", "{D73C889F-0925-48CC-AC55-3E006D3EF75E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RealEstate.Tests", "RealEstate.Tests\RealEstate.Tests.csproj", "{1141BE6C-504F-4859-AEE2-41A0B28B3B37}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,6 +35,10 @@ Global
 		{D73C889F-0925-48CC-AC55-3E006D3EF75E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D73C889F-0925-48CC-AC55-3E006D3EF75E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D73C889F-0925-48CC-AC55-3E006D3EF75E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1141BE6C-504F-4859-AEE2-41A0B28B3B37}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1141BE6C-504F-4859-AEE2-41A0B28B3B37}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1141BE6C-504F-4859-AEE2-41A0B28B3B37}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1141BE6C-504F-4859-AEE2-41A0B28B3B37}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

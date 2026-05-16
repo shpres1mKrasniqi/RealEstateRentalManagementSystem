@@ -16,7 +16,7 @@ namespace R.Application.Services
         private readonly ITokenService _tokenService;
         private readonly IOwnerRepository _ownerRepository;
         private readonly IClientRepository _clientRepository;
-        private readonly AppDbContext _context;
+        private readonly IUnitOfWork _unitOfWork;
 
         public AuthService(
             IUserRepository userRepo,
@@ -25,7 +25,7 @@ namespace R.Application.Services
             ITokenService tokenService,
             IOwnerRepository ownerRepository,
             IClientRepository clientRepository,
-            AppDbContext context)
+            IUnitOfWork unitOfWork)
         {
             _userRepo = userRepo;
             _roleRepo = roleRepo;
@@ -33,7 +33,7 @@ namespace R.Application.Services
             _tokenService = tokenService;
             _ownerRepository = ownerRepository;
             _clientRepository = clientRepository;
-            _context = context;
+            _unitOfWork = unitOfWork;
         }
 
  
@@ -68,7 +68,7 @@ namespace R.Application.Services
 
             await _userRepo.AddAsync(user);
 
-            await _context.SaveChangesAsync();
+            await _unitOfWork.SaveChangesAsync();
 
             if (roleId == 2)
             {
@@ -89,7 +89,7 @@ namespace R.Application.Services
                 await _clientRepository.AddAsync(client);
             }
 
-            await _context.SaveChangesAsync();
+            await _unitOfWork.SaveChangesAsync();
 
             return new UserResponseDto
             {
@@ -163,9 +163,7 @@ namespace R.Application.Services
                 throw new Exception("User not authenticated");
 
             var userId = int.Parse(userIdClaim.Value);
-            var user = await _context.Users
-                .Include(u => u.Role)
-                .FirstOrDefaultAsync(u => u.Id == userId);
+            var user = await _userRepo.GetByIdAsync(userId);
 
             return user;
         }

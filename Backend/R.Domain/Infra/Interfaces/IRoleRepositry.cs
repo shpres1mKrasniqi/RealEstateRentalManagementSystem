@@ -9,5 +9,6 @@ namespace R.Domain.Infra.Interfaces
     {
         Task<bool> ExistsAsync(int roleId);
         Task<Role> GetByIdAsync(int id);
+        Task<Role> GetByNameAsync(string name);
     }
 }

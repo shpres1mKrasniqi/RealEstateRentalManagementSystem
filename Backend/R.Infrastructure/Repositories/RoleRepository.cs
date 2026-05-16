@@ -18,5 +18,10 @@ namespace R.Infrastructure.Repositories
 
         public Task<Role> GetByIdAsync(int id) =>
              _context.Roles.FirstOrDefaultAsync(r => r.Id == id);
+
+        public async Task<Role> GetByNameAsync(string name)
+        {
+            return await _context.Roles.FirstOrDefaultAsync(r => r.Name == name);
+        }
     }
 }
