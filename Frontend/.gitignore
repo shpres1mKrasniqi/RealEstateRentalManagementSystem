@@ -19,7 +19,6 @@ dist-ssr
 # Temporary Vite chunk files (emra random që po i sheh)
 *.chunk.*
 *.hot-update.*
-*-*.js
 *-*.css
 
 # Editor directories and files

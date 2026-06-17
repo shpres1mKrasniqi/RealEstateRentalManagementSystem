@@ -40,7 +40,7 @@ public class AuthServiceTests
     }
 
     [Test]
-    public void Register_Should_Throw_Exception_When_Email_Already_Exists()
+    public async Task Register_Should_Throw_Exception_When_Email_Already_Exists()
     {
         var request = new RegisterClientDto
         {
@@ -62,7 +62,73 @@ public class AuthServiceTests
             await _authService.RegisterClientAsync(request);
         });
 
-        
+
         Assert.That(ex.Message, Is.EqualTo("Email already exists!"));
+    }
+
+
+    [Test]
+    public async Task Register_Should_Throw_Exception_When_Role_Does_Not_Exist()
+    {
+        var request = new RegisterClientDto
+        {
+            Name = "Test User",
+            Email = "shpresimTest123@test.com",
+            Password = "password123",
+            Profession = "Engineer"
+        };
+
+        _roleRepoMock.Setup(repo => repo.ExistsAsync(3))
+      .ReturnsAsync(false);
+
+        _userRepoMock.Setup(repo => repo.EmailExistsAsync(request.Email))
+            .ReturnsAsync(false);
+
+
+        var ex = Assert.ThrowsAsync<Exception>(async () =>
+        {
+            await _authService.RegisterClientAsync(request);
+        });
+
+        Assert.That(ex.Message, Is.EqualTo("Invalid Role!"));
+
+    }
+
+    [Test]
+    public async Task Login_Should_Return_AccessToken_When_Credentials_Are_Valid()
+    {
+        var dto = new LoginDto
+        {
+            Email = "test@test.com",
+            Password = "password123"
+        };
+
+        var user = new User
+        {
+            Id = 1,
+            Email = dto.Email,
+            Name = "Test",
+            Password = BCrypt.Net.BCrypt.HashPassword(dto.Password),
+            Role = new Role { Name = "Client" }
+        };
+
+        _userRepoMock.Setup(r => r.GetByEmailAsync(dto.Email))
+            .ReturnsAsync(user);
+
+        _tokenServiceMock.Setup(t => t.GenerateAccessToken(user))
+            .Returns("fake-jwt-token");
+
+        _tokenServiceMock.Setup(t => t.GenerateRefreshToken())
+            .Returns(new RefreshToken { Token = "refresh-token" });
+
+        _refreshRepoMock.Setup(r => r.AddAsync(It.IsAny<RefreshToken>()))
+            .Returns(Task.CompletedTask);
+
+        var result = await _authService.LoginAsync(dto);
+
+        Assert.IsNotNull(result.accessToken);
+        Assert.That(result.accessToken, Is.EqualTo("fake-jwt-token"));
+
+        _tokenServiceMock.Verify(t => t.GenerateAccessToken(user), Times.Once);
     }
 }
