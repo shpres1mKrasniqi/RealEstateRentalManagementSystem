@@ -6,6 +6,7 @@ import OwnerApplications from "./OwnerApplications";
 import ClientContracts from "./ClientContracts";
 import OwnerPayments from "./OwnerPayments";
 import CreateContract from "./CreateContract";
+import { toast } from "react-toastify";
 
 const handleLogout = async () => {
   try {
@@ -327,14 +328,26 @@ const Dashboard = () => {
   }, []);
 
   const handleAddPropertySubmit = async (propertyData) => {
+    const titleLen = propertyData.get('title')?.length;
+    if (titleLen < 5) {
+      toast.error("Titulli duhet të ketë të paktën 5 karaktere.");
+      return;
+    }
+
     try {
       const res = await createProperty(propertyData);
       setProperties([...properties, res]);
       setIsAddPropertyOpen(false);
       setActiveItem("Dashboard");
+      const titleLen = propertyData.get('title')?.length;
+      if (titleLen === 5) {
+        toast.success("Prona u krijua me sukses me titull 5-karaktere");
+      } else {
+        toast.success("Prona u krijua me sukses");
+      }
     } catch (err) {
       console.error("Error creating property:", err);
-      alert(err.message);
+      toast.error(err.message);
     }
   };
 

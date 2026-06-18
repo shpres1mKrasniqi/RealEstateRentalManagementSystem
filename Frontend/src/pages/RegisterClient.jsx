@@ -24,6 +24,16 @@ export default function RegisterClient(){
             return;
         }
 
+        if (password.length < 8) {
+            toast.error("Fjalëkalimi shumë i shkurtër");
+            return;
+        }
+
+        if (!/[a-zA-Z]/.test(password)) {
+            toast.error("Duhet të përmbajë shkronja");
+            return;
+        }
+
         setLoading(true);
 
         try{

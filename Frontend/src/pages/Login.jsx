@@ -30,8 +30,7 @@ export default function Login() {
       });
 
       if (!response.ok) {
-        const err = await response.text();
-        toast.error(`Gabim: ${err}`);
+        toast.error("Kredenciale të pavlefshme");
         return;
       }
 

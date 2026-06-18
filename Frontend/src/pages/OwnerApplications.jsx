@@ -28,9 +28,11 @@ export default function OwnerApplications() {
   const handleStatusUpdate = async (applicationId, status) => {
     try {
       await updateApplicationStatus(applicationId, status);
-      toast.success(
-        `Application ${status === 1 ? "accepted" : "rejected"} successfully`,
-      );
+      if (status === 1) {
+        toast.success("Statusi ndryshoi në Aprovuar me sukses");
+      } else {
+        toast.success("Application rejected successfully");
+      }
       fetchApplications();
     } catch (error) {
       toast.error("Failed to update application status");
